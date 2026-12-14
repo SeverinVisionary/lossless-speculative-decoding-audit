@@ -1,0 +1,14 @@
+pinned cb7e0841fe {'eagle/model/utils.py': '68dadf1977dd', 'eagle/model/ea_model.py': 'f834fc37d350', 'eagle/model/cnets.py': 'b0e2512db452'}
+case A {'k': 3, 'depth': 2, 'total': 10, 'temp': 1.0, 'top_p': 0.0, 'top_k': 0, 'planted': False} N=200000 wall 1896s
+  y1 freq [0.21802, 0.14168, 0.09894, 0.0844, 0.23974, 0.21724] target [0.21927, 0.14197, 0.0986, 0.08483, 0.2376, 0.21774] TV 0.00248 max|z| 2.25
+  (y1,y2) TV 0.00382 max|z| vs target 1.94 (cell 3; target support 36 cells, off-support count 0)
+case B {'k': 2, 'depth': 3, 'total': 9, 'temp': 0.8, 'top_p': 0.85, 'top_k': 5, 'planted': False} N=200000 wall 2425s
+  y1 freq [0.245, 0.14434, 0.0902, 0.0, 0.27484, 0.24562] target [0.24717, 0.14355, 0.09101, 0.0, 0.27326, 0.24501] TV 0.00297 max|z| 2.24
+  (y1,y2) TV 0.00459 max|z| vs target 3.10 (cell 26; target support 22 cells, off-support count 0)
+case P {'k': 3, 'depth': 2, 'total': 10, 'temp': 1.0, 'top_p': 0.0, 'top_k': 0, 'planted': True} N=200000 wall 2054s
+  y1 freq [0.31889, 0.06486, 0.04622, 0.12372, 0.3467, 0.09962] target [0.21927, 0.14197, 0.0986, 0.08483, 0.2376, 0.21774] TV 0.24761 max|z| 128.00
+  (y1,y2) TV 0.29846 max|z| vs target 148.85 (cell 28; target support 36 cells, off-support count 0)
+
+real	106m18.184s
+user	104m39.858s
+sys	0m14.807s

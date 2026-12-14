@@ -1,0 +1,5 @@
+no mask mass (control): 200 random models: max TV stated 0  code 0.00e+00  [max P(zero-residual crash) 0.00e+00; max TV given no crash 0.00e+00]  code with r_atol=0.01 (ablation script) 0.0128
+mask mass <= 0.01 (asserted bound, L134/L175): 200 random models: max TV stated 0  code 7.15e-03  [max P(zero-residual crash) 6.22e-03; max TV given no crash 6.82e-03]  code with r_atol=0.01 (ablation script) 0.0184
+mask mass <= 0.10 (asserts off under python -O): 200 random models: max TV stated 0  code 6.16e-02  [max P(zero-residual crash) 4.81e-02; max TV given no crash 6.16e-02]  code with r_atol=0.01 (ablation script) 0.0706
+worked case (g_1(.|0) carries mask mass 0.01, drafts uniform): TV stated 0, TV code 1/2000 = 5.00e-04
+python3 -I toy_assd.py  1.00s user 0.02s system 98% cpu 1.033 total

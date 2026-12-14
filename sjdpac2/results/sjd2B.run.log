@@ -1,0 +1,9 @@
+source sha256 aefde379e207fdfa89dcca96786ebc5ab24da214f1664ded1fb846f02d7b4441
+
+B distinct-init (isolates the recorded-proposal defect): W=2 init=distinct model-seed=0 N=1000000 mean rounds 1.747 shim-rate 4.01e-06 off-alphabet 0.00e+00
+  S1 (x1,x2): TV(bucketed) = 0.0041   max|z| = 6.45
+  S2 (x3,x4): TV(bucketed) = 0.0018   max|z| = 2.60
+
+real	73m12.640s
+user	72m13.203s
+sys	0m27.503s

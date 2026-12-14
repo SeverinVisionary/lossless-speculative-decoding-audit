@@ -1,0 +1,14 @@
+K_PRE 3.42  K_SCREEN 5.84  selection inflation 2.25
+23    SpecTr-GBV K=3 paper scale (W9.2)              z   6.70 N0     7,070 real  prespecified 1,839-4,170  screen 5,374-12,183
+23w7  SpecTr-GBV K=2 SmolLM2 (W7)                    z  96.40 N0    13,908 real  prespecified 17-18  screen 51-54
+25    Sequoia paper scale (W9.4)                     z  26.35 N0     9,593 real  prespecified 161-193  screen 471-564
+25b   Sequoia SpecInfer baseline paper scale (W10)   z  38.40 N0     4,604 real  prespecified 36-41  screen 107-120
+30i   TPP-SD intervals, authors' checkpoints (A10)   z  69.00 N0    80,000 real  prespecified 196-210  screen 573-613
+30k   TPP-SD types O-E, authors' checkpoints (A10)   z  19.99 N0    80,000 real  prespecified 2,338-2,969  screen 6,832-8,675
+9     SCD synthetic                                  z  82.10 N0   200,000 synth  prespecified 347-366  screen 1,013-1,070
+24    GLS synthetic (min)                            z  29.00 N0   200,000 synth  prespecified 2,777-3,264  screen 8,115-9,538
+22b   PEARL synthetic                                z 114.80 N0   200,000 synth  prespecified 177-184  screen 518-539
+2     SJD-PAC recycled siblings (N=1e6)              z   6.45 N0 1,000,000 synth  prespecified 280,728-662,073  screen 820,252-1,934,498
+DSBD S4: W2 dsbd vs iid chi2 537.3/101 p 1.1e-60; W3 1205.8/240 p 2.3e-128 (8 prompts, ~2,036 beams per prompt per arm)
+TPP-SD intervals at N=100 trajectories: z ~ 2.4 (raw) / 2.4 (deflated)
+TPP-SD types at N=100: z ~ 0.71

@@ -1,0 +1,6 @@
+models HuggingFaceTB/SmolLM2-135M -> HuggingFaceTB/SmolLM2-360M  V=49152  prompt lengths [10, 18, 9, 11, 10, 11, 19, 22, 9, 9, 11, 15, 12, 10, 13, 11]
+gbv_k1 shard 2: 6375 trajectories in 10200 s -> w7/results/gbv_k1_s2.json
+
+real	170m23.480s
+user	665m35.652s
+sys	5m47.495s

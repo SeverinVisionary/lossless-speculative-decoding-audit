@@ -1,0 +1,4 @@
+with replacement, dup -> accept iff residual>0: law = ['3/10', '17/50', '9/25']  undefined-residual mass = 0  TV to target (defined mass) = 3/50
+with replacement, dup -> reject: law = ['3/10', '17/50', '9/25']  undefined-residual mass = 0  TV to target (defined mass) = 3/50
+control: without replacement: law = ['3/10', '2/5', '3/10']  undefined-residual mass = 0  TV to target (defined mass) = 0
+reference: RRS with replacement (q not modified): TV = 0

@@ -1,0 +1,5 @@
+star3 shipped N=10000 short=0: token1 TV 0.0457 max|z| 16.3; tokens1-2 TV 0.0880 max|z| 52.8; P(t1==t2) 0.1921 vs target 0.1059
+star3 fixed N=10000 short=0: token1 TV 0.0133 max|z| 2.8; tokens1-2 TV 0.0202 max|z| 1.9; P(t1==t2) 0.1109 vs target 0.1059
+treeA shipped N=10000 short=0: token1 TV 0.0274 max|z| 10.1; tokens1-2 TV 0.0497 max|z| 27.9; P(t1==t2) 0.1476 vs target 0.1059
+treeA fixed N=10000 short=0: token1 TV 0.0066 max|z| 1.0; tokens1-2 TV 0.0215 max|z| 2.8; P(t1==t2) 0.1093 vs target 0.1059
+exit=0

@@ -1,0 +1,9 @@
+source sha256 aefde379e207fdfa89dcca96786ebc5ab24da214f1664ded1fb846f02d7b4441
+
+A as shipped: W=2 init=authors model-seed=0 N=1000000 mean rounds 1.748 shim-rate 2.29e-06 off-alphabet 0.00e+00
+  S1 (x1,x2): TV(bucketed) = 0.0030   max|z| = 6.15
+  S2 (x3,x4): TV(bucketed) = 0.0016   max|z| = 2.20
+
+real	66m20.589s
+user	65m11.867s
+sys	0m24.774s

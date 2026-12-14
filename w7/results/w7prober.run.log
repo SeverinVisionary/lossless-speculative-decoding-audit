@@ -1,0 +1,9 @@
+models HuggingFaceTB/SmolLM2-135M -> HuggingFaceTB/SmolLM2-360M  V=49152  prompt lengths [10, 18, 9, 11, 10, 11, 19, 22, 9, 9, 11, 15, 12, 10, 13, 11]
+probe pearl   : 59 trajectories in 121 s = 0.489/s  (threads 4)
+probe gbv_k2  : 93 trajectories in 121 s = 0.768/s  (threads 4)
+probe gbv_k1  : 101 trajectories in 121 s = 0.837/s  (threads 4)
+probe control : 85 trajectories in 120 s = 0.708/s  (threads 4)
+
+real	8m21.428s
+user	31m36.480s
+sys	0m15.629s

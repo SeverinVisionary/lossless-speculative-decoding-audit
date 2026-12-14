@@ -1,0 +1,7 @@
+case A N=200000: first-token freq [0.22295, 0.57464, 0.20242] target [0.19765, 0.54596, 0.25639] TV 0.05398 max|z| vs target 55.28 | port [0.2213, 0.57488, 0.20381] port TV 0.05258 max|z| vs port 1.77 | two-token TV 0.07258 max|z| vs target 42.44 port2 TV 0.07150 max|z| vs port2 2.73
+case B N=200000: first-token freq [0.19592, 0.54593, 0.25814] target [0.19765, 0.54596, 0.25639] TV 0.00175 max|z| vs target 1.94 | port [0.19765, 0.54596, 0.25639] port TV 0.00000 max|z| vs port 1.94 | two-token TV 0.06231 max|z| vs target 49.83 port2 TV 0.06289 max|z| vs port2 2.36
+case C N=200000: first-token freq [0.19712, 0.54626, 0.25662] target [0.19765, 0.54596, 0.25639] TV 0.00053 max|z| vs target 0.60 | two-token TV 0.00333 max|z| vs target 2.17
+
+real	30m23.271s
+user	118m54.517s
+sys	0m6.510s

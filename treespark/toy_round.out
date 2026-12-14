@@ -1,0 +1,7 @@
+K=2 cap= 3 theta=0.00 (48 distinct code trees): TV to target code 0.000000 (exact 0)  stated 0.000000 (exact 0)  peek 0.259419  foil 0.508159  control 0.000000 (exact 0)
+K=2 cap= 6 theta=0.00 (1728 distinct code trees): TV to target code 0.000000 (exact 0)  stated 0.000000 (exact 0)  peek 0.262115  foil 0.508159  control 0.000000 (exact 0)
+K=3 cap= 4 theta=0.00 (96 distinct code trees): TV to target code 0.000000 (exact 0)  stated 0.000000 (exact 0)  peek 0.306510  foil 0.508159  control 0.000000 (exact 0)
+K=3 cap= 4 theta=0.30 (16 distinct code trees): TV to target code 0.000000 (exact 0)  stated 0.000000 (exact 0)  peek 0.184615  foil 0.508159  control 0.000000 (exact 0)
+K=2 cap= 5 theta=0.15 (24 distinct code trees): TV to target code 0.000000 (exact 0)  stated 0.000000 (exact 0)  peek 0.179670  foil 0.508159  control 0.000000 (exact 0)
+K=3 cap= 8 theta=0.05 (9624 distinct code trees): TV to target code 0.000000 (exact 0)  stated 0.000000 (exact 0)  peek 0.306510  foil 0.508159  control 0.000000 (exact 0)
+200 random cases (V in {3,4}, K in {2,3}, cap 1..6, theta in {0,.05,.15,.3,.5}, target zeros allowed): max TV code 0.000000 (nonzero in 0)  stated 0.000000 (nonzero in 0)  peek 0.458810 (nonzero in 130)  foil 0.823529 (nonzero in 200)  control 0.000000 (nonzero in 0)

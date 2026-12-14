@@ -1,0 +1,29 @@
+pinned source sha256 898e00b45813a54d5c8a686c5563738f02c005a68a75b22797f36d39ee33d513
+
+1 stable target: Q=(.5,.5) P=P'=(.9,.1)  N=200000
+  target      {(0, 0): '9/20', (0, 1): '1/20', (1, 0): '9/20', (1, 1): '1/20'}
+  exact rule  {(0, 0): '49/100', (0, 1): '1/100', (1, 0): '49/100', (1, 1): '1/100'}  TV(rule,target) = 2/25
+  code        {(0, 0): 0.4877, (0, 1): 0.01, (1, 0): 0.4921, (1, 1): 0.0102}  TV(code,target) = 0.0798
+  max|z| vs target = 82.07   max|z| vs exact rule = 2.07
+
+2 prefix-dependent target: Q=(.3,.7) P=(.6,.4) P'(.|a)=(.9,.1) P'(.|b)=(.2,.8)  N=200000
+  target      {(0, 0): '9/20', (0, 1): '1/20', (1, 0): '1/10', (1, 1): '2/5'}
+  exact rule  {(0, 0): '33/70', (0, 1): '1/35', (1, 0): '3/20', (1, 1): '7/20'}  TV(rule,target) = 1/14
+  code        {(0, 0): 0.4723, (0, 1): 0.0285, (1, 0): 0.1503, (1, 1): 0.3489}  TV(code,target) = 0.0726
+  max|z| vs target = 74.94   max|z| vs exact rule = 1.02
+
+control A: Q = P (case 2 targets)  N=200000
+  target      {(0, 0): '9/20', (0, 1): '1/20', (1, 0): '1/10', (1, 1): '2/5'}
+  exact rule  {(0, 0): '9/20', (0, 1): '1/20', (1, 0): '1/10', (1, 1): '2/5'}  TV(rule,target) = 0
+  code        {(0, 0): 0.4489, (0, 1): 0.0505, (1, 0): 0.1002, (1, 1): 0.4003}  TV(code,target) = 0.0011
+  max|z| vs target = 1.09   max|z| vs exact rule = 1.09
+
+control B: case 2 with the recorded vector overwritten by P (paper Alg. 2 line 10)  N=200000
+  target      {(0, 0): '9/20', (0, 1): '1/20', (1, 0): '1/10', (1, 1): '2/5'}
+  exact rule  {(0, 0): '9/20', (0, 1): '1/20', (1, 0): '1/10', (1, 1): '2/5'}  TV(rule,target) = 0
+  code        {(0, 0): 0.4511, (0, 1): 0.0501, (1, 0): 0.0994, (1, 1): 0.3994}  TV(code,target) = 0.0011
+  max|z| vs target = 0.96   max|z| vs exact rule = 0.96
+
+real	4m39.045s
+user	4m34.829s
+sys	0m0.166s

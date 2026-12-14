@@ -1,0 +1,23 @@
+pinned {'src/engine.py': 'f74f715a6de1', 'src/util.py': '603665fbb3fd'}
+
+1 same target shift at both positions: q=(.5,.5), p=(.25,.75)  N=200000 seeds
+  target      {(0, 0): '1/16', (0, 1): '3/16', (1, 0): '3/16', (1, 1): '9/16'}
+  exact rule  {(0, 0): '1/8', (0, 1): '1/8', (1, 0): '3/16', (1, 1): '9/16'}  TV(rule,target) = 1/16
+  code        {(0, 0): 0.1246, (0, 1): 0.1254, (1, 0): 0.3132, (1, 1): 0.4369}  TV(code,target) = 0.1878
+  max|z| vs target = 143.98   max|z| vs exact rule = 143.98
+
+2 opposite shifts: q=(.5,.5), p_L=(.25,.75), p_{L+1}=(.75,.25)  N=200000 seeds
+  target      {(0, 0): '3/16', (0, 1): '1/16', (1, 0): '9/16', (1, 1): '3/16'}
+  exact rule  {(0, 0): '1/8', (0, 1): '1/8', (1, 0): '9/16', (1, 1): '3/16'}  TV(rule,target) = 1/16
+  code        {(0, 0): 0.1246, (0, 1): 0.1254, (1, 0): 0.4386, (1, 1): 0.3114}  TV(code,target) = 0.1868
+  max|z| vs target = 141.99   max|z| vs exact rule = 141.99
+
+control: q = p  N=200000 seeds
+  target      {(0, 0): '1/16', (0, 1): '3/16', (1, 0): '3/16', (1, 1): '9/16'}
+  exact rule  {(0, 0): '1/16', (0, 1): '3/16', (1, 0): '3/16', (1, 1): '9/16'}  TV(rule,target) = 0
+  code        {(0, 0): 0.063, (0, 1): 0.1867, (1, 0): 0.1878, (1, 1): 0.5625}  TV(code,target) = 0.0008
+  max|z| vs target = 0.89   max|z| vs exact rule = 0.89
+
+real	7m6.648s
+user	6m45.295s
+sys	0m17.423s

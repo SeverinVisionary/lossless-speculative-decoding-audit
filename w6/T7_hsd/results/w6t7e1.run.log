@@ -1,0 +1,11 @@
+pinned 8f8e88bb77 {'transformers/generation/utils.py': '855a46248fe7', 'tree-hsd/sampled_tree.py': '407562079afb', 'EAGLE-3H/eagle/model/utils.py': '99552e535ccb', 'EAGLE-3H/eagle/model/ea_model.py': 'aed31de2bd08', 'EAGLE-3H/eagle/model/cnets.py': 'b0e2512db452'}
+case E1 {'fam': 'E', 'V': 6, 'k': 3, 'depth': 3, 'total': 16, 'temp': 1.0} N=200000 wall 4119s
+  first freq [0.21968, 0.14139, 0.09868, 0.0856, 0.23744, 0.21722] target [0.21927, 0.14197, 0.0986, 0.08483, 0.2376, 0.21774] TV 0.00126 max|z| 1.23
+  pair TV 0.00408 max|z| vs target 2.53 (cell 23; off-support count 0)
+case E1P {'fam': 'E', 'V': 6, 'k': 3, 'depth': 3, 'total': 16, 'temp': 1.0, 'planted_e': 'sib'} N=200000 wall 3664s
+  first freq [0.5182, 0.02313, 0.01622, 0.24774, 0.15858, 0.03612] target [0.21927, 0.14197, 0.0986, 0.08483, 0.2376, 0.21774] TV 0.46185 max|z| 323.11
+  pair TV 0.46185 max|z| vs target 277.90 (cell 0; off-support count 0)
+
+real	129m46.742s
+user	128m13.010s
+sys	0m14.364s

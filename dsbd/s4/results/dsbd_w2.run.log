@@ -1,0 +1,189 @@
+pin 1daf13fb8361cf8c774923903efa96548c533d33  4 shard(s)  versions {'python': '3.11.18', 'torch': '2.1.1+cpu', 'transformers': '4.35.2'}  params {'top_k': 10, 'top_p': 0.8, 'temperature': 1, 'gamma': 3, 'expect_thres': 0.9, 'cfgs': {'W2': 2}, 'extra_sample_cnt': -1, 'dtype': 'float32'}
+timing (CPU-s per run): dsbd 0.657 (16270), dsbd_wr 0.657 (16269), dsbd_wr2 0.657 (16268), beam_ar 0.377 (3200), iid_T2 0.000 (16266), iid_T1 0.000 (16266)
+
+== W2 prompt 0 'The weather today is': |supp T2| 6, |supp q| 7, |p_code-T2|max 5.4e-07, TV(T1,T2) 0.1840
+  exact TV(pred_code, iid_T2) = 0.0496; n for |z|=6 vs iid_T2: 4621
+  exact TV(pred_wr, iid_T2) = 0.0072; n for |z|=6 vs iid_T2: 157379
+  exact TV(pred_wr2, iid_T2) = 0.0000; n for |z|=6 vs iid_T2: 11256198122018
+  exact TV(pred_ar, iid_T2) = 0.4653; n for |z|=6 vs iid_T2: 276
+  exact TV(iid_T1, iid_T2) = 0.3342; n for |z|=6 vs iid_T2: 3460
+  dsbd      n   2036  vs iid_T2: max|z|   3.86 chi2     79.0/21 p 1.2e-08 TV^ 0.0770 impossible 0 | vs pred_code: max|z| 1.77 p 3.4e-01 | slot max|z| vs p 1.5 1.9 | branch {'accept': 852, 'refill1': 628, 'refill0': 556}
+  dsbd_wr   n   2036  vs iid_T2: max|z|   1.68 chi2     11.0/21 p 9.6e-01 TV^ 0.0294 impossible 0 | vs pred_wr: max|z| 1.45 p 9.5e-01 | slot max|z| vs p 1.2 1.5 | branch {'refill1': 596, 'refill0': 555, 'accept': 885}
+  dsbd_wr2  n   2035  vs iid_T2: max|z|   1.26 chi2      9.9/21 p 9.8e-01 TV^ 0.0289 impossible 0 | vs pred_wr2: max|z| 1.26 p 9.7e-01 | slot max|z| vs p 2.7 2.5 | branch {'accept': 891, 'refill1': 540, 'refill0': 604}
+  beam_ar   n    400  vs iid_T2: max|z|   7.51 chi2    395.3/21 p 8.8e-71 TV^ 0.4718 impossible 0 | vs pred_ar: max|z| 1.85 p 4.5e-01
+  iid_T2    n   2034  vs iid_T2: max|z|   3.94 chi2     22.1/21 p 4.0e-01 TV^ 0.0325 impossible 0
+  iid_T1    n   2034  vs iid_T2: max|z| 59487.50 chi2 3538762524.9/21 p 0.0e+00 TV^ 0.3220 impossible 655 | vs iid_T1: max|z| 2.28 p 6.8e-01
+  2-sample dsbd     vs beam_ar : max|z|   5.90 chi2    312.5/20 p 2.3e-54 TV^ 0.4597
+  2-sample dsbd     vs iid_T2  : max|z|   3.88 chi2     53.5/20 p 6.9e-05 TV^ 0.0858
+  2-sample dsbd_wr  vs iid_T2  : max|z|   2.79 chi2     19.2/20 p 5.1e-01 TV^ 0.0506
+  2-sample dsbd_wr2 vs iid_T2  : max|z|   1.69 chi2      9.0/20 p 9.8e-01 TV^ 0.0361
+  2-sample dsbd     vs dsbd_wr2: max|z|   3.03 chi2     47.6/20 p 4.9e-04 TV^ 0.0803
+  2-sample beam_ar  vs iid_T1  : max|z|   8.91 chi2    583.2/33 p 7.4e-102 TV^ 0.6362
+
+== W2 prompt 1 'My favorite food is': |supp T2| 4, |supp q| 5, |p_code-T2|max 8.3e-07, TV(T1,T2) 0.1574
+  exact TV(pred_code, iid_T2) = 0.0679; n for |z|=6 vs iid_T2: 2366
+  exact TV(pred_wr, iid_T2) = 0.0066; n for |z|=6 vs iid_T2: 252118
+  exact TV(pred_wr2, iid_T2) = 0.0000; n for |z|=6 vs iid_T2: 14722929525073
+  exact TV(pred_ar, iid_T2) = 0.1845; n for |z|=6 vs iid_T2: 693
+  exact TV(iid_T1, iid_T2) = 0.2900; n for |z|=6 vs iid_T2: 1560
+  dsbd      n   2034  vs iid_T2: max|z|   6.18 chi2     62.4/9 p 4.6e-10 TV^ 0.0738 impossible 0 | vs pred_code: max|z| 2.14 p 4.7e-01 | slot max|z| vs p 1.4 3.2 | branch {'accept': 1235, 'refill1': 569, 'refill0': 230}
+  dsbd_wr   n   2034  vs iid_T2: max|z|   1.81 chi2      9.8/9 p 3.7e-01 TV^ 0.0264 impossible 0 | vs pred_wr: max|z| 2.10 p 2.8e-01 | slot max|z| vs p 1.9 0.8 | branch {'accept': 1233, 'refill0': 279, 'refill1': 522}
+  dsbd_wr2  n   2034  vs iid_T2: max|z|   1.94 chi2      6.3/9 p 7.1e-01 TV^ 0.0208 impossible 0 | vs pred_wr2: max|z| 1.94 p 7.1e-01 | slot max|z| vs p 0.9 0.9 | branch {'refill1': 524, 'accept': 1229, 'refill0': 281}
+  beam_ar   n    400  vs iid_T2: max|z|   6.92 chi2     78.7/9 p 3.0e-13 TV^ 0.1990 impossible 0 | vs pred_ar: max|z| 2.11 p 4.1e-01
+  iid_T2    n   2034  vs iid_T2: max|z|   2.79 chi2     14.4/9 p 1.1e-01 TV^ 0.0351 impossible 0
+  iid_T1    n   2034  vs iid_T2: max|z|   6.89 chi2    169.4/9 p 8.1e-32 TV^ 0.2856 impossible 581 | vs iid_T1: max|z| 1.51 p 9.8e-01
+  2-sample dsbd     vs beam_ar : max|z|   4.84 chi2     54.0/9 p 1.9e-08 TV^ 0.1735
+  2-sample dsbd     vs iid_T2  : max|z|   3.72 chi2     24.3/9 p 3.8e-03 TV^ 0.0600
+  2-sample dsbd_wr  vs iid_T2  : max|z|   3.28 chi2     21.0/9 p 1.3e-02 TV^ 0.0570
+  2-sample dsbd_wr2 vs iid_T2  : max|z|   2.49 chi2     11.9/9 p 2.2e-01 TV^ 0.0438
+  2-sample dsbd     vs dsbd_wr2: max|z|   4.48 chi2     29.5/9 p 5.4e-04 TV^ 0.0624
+  2-sample beam_ar  vs iid_T1  : max|z|   9.63 chi2    234.4/16 p 8.3e-41 TV^ 0.3583
+
+== W2 prompt 2 'She opened the door and': |supp T2| 5, |supp q| 7, |p_code-T2|max 4.0e-07, TV(T1,T2) 0.1788
+  exact TV(pred_code, iid_T2) = 0.0657; n for |z|=6 vs iid_T2: 2462
+  exact TV(pred_wr, iid_T2) = 0.0174; n for |z|=6 vs iid_T2: 46279
+  exact TV(pred_wr2, iid_T2) = 0.0000; n for |z|=6 vs iid_T2: 9692036904491
+  exact TV(pred_ar, iid_T2) = 0.2918; n for |z|=6 vs iid_T2: 265
+  exact TV(iid_T1, iid_T2) = 0.3257; n for |z|=6 vs iid_T2: 1794
+  dsbd      n   2034  vs iid_T2: max|z|   5.59 chi2     80.4/14 p 2.4e-11 TV^ 0.0763 impossible 0 | vs pred_code: max|z| 2.11 p 5.0e-01 | slot max|z| vs p 1.4 2.6 | branch {'refill0': 645, 'accept': 788, 'refill1': 601}
+  dsbd_wr   n   2034  vs iid_T2: max|z|   2.75 chi2     16.2/14 p 3.0e-01 TV^ 0.0331 impossible 0 | vs pred_wr: max|z| 1.99 p 4.3e-01 | slot max|z| vs p 1.3 3.3 | branch {'accept': 815, 'refill1': 574, 'refill0': 645}
+  dsbd_wr2  n   2034  vs iid_T2: max|z|   1.60 chi2     11.5/14 p 6.5e-01 TV^ 0.0316 impossible 0 | vs pred_wr2: max|z| 1.60 p 6.5e-01 | slot max|z| vs p 0.7 1.6 | branch {'accept': 832, 'refill0': 655, 'refill1': 547}
+  beam_ar   n    400  vs iid_T2: max|z|   6.98 chi2    206.9/14 p 2.1e-36 TV^ 0.3080 impossible 0 | vs pred_ar: max|z| 1.71 p 3.4e-01
+  iid_T2    n   2034  vs iid_T2: max|z|   2.75 chi2     17.1/14 p 2.5e-01 TV^ 0.0330 impossible 0
+  iid_T1    n   2034  vs iid_T2: max|z|   6.04 chi2    217.9/14 p 1.2e-38 TV^ 0.3171 impossible 645 | vs iid_T1: max|z| 2.06 p 2.1e-01
+  2-sample dsbd     vs beam_ar : max|z|   5.57 chi2    165.0/14 p 7.1e-28 TV^ 0.2980
+  2-sample dsbd     vs iid_T2  : max|z|   4.17 chi2     35.0/14 p 1.5e-03 TV^ 0.0595
+  2-sample dsbd_wr  vs iid_T2  : max|z|   2.52 chi2     18.7/14 p 1.8e-01 TV^ 0.0526
+  2-sample dsbd_wr2 vs iid_T2  : max|z|   2.87 chi2     15.4/14 p 3.5e-01 TV^ 0.0482
+  2-sample dsbd     vs dsbd_wr2: max|z|   4.68 chi2     56.4/14 p 5.0e-07 TV^ 0.0890
+  2-sample beam_ar  vs iid_T1  : max|z|   8.89 chi2    375.2/22 p 5.2e-66 TV^ 0.4789
+
+== W2 prompt 3 'In the morning, I usually': |supp T2| 6, |supp q| 7, |p_code-T2|max 6.6e-07, TV(T1,T2) 0.1087
+  exact TV(pred_code, iid_T2) = 0.0520; n for |z|=6 vs iid_T2: 3396
+  exact TV(pred_wr, iid_T2) = 0.0047; n for |z|=6 vs iid_T2: 149554
+  exact TV(pred_wr2, iid_T2) = 0.0000; n for |z|=6 vs iid_T2: 418510012960863
+  exact TV(pred_ar, iid_T2) = 0.4484; n for |z|=6 vs iid_T2: 286
+  exact TV(iid_T1, iid_T2) = 0.2057; n for |z|=6 vs iid_T2: 8519
+  dsbd      n   2034  vs iid_T2: max|z|   5.14 chi2     66.2/20 p 7.6e-07 TV^ 0.0655 impossible 0 | vs pred_code: max|z| 1.51 p 7.4e-01 | slot max|z| vs p 1.9 2.5 | branch {'refill0': 309, 'accept': 1045, 'refill1': 680}
+  dsbd_wr   n   2033  vs iid_T2: max|z|   1.71 chi2     16.2/20 p 7.1e-01 TV^ 0.0347 impossible 0 | vs pred_wr: max|z| 1.72 p 7.2e-01 | slot max|z| vs p 1.0 1.6 | branch {'refill0': 339, 'accept': 1044, 'refill1': 650}
+  dsbd_wr2  n   2033  vs iid_T2: max|z|   2.09 chi2     21.1/20 p 3.9e-01 TV^ 0.0394 impossible 0 | vs pred_wr2: max|z| 2.09 p 3.9e-01 | slot max|z| vs p 1.0 1.2 | branch {'refill0': 343, 'accept': 1081, 'refill1': 609}
+  beam_ar   n    400  vs iid_T2: max|z|   7.60 chi2    397.5/20 p 6.7e-72 TV^ 0.4703 impossible 0 | vs pred_ar: max|z| 2.07 p 7.6e-01
+  iid_T2    n   2033  vs iid_T2: max|z|   2.28 chi2     29.5/20 p 7.9e-02 TV^ 0.0528 impossible 0
+  iid_T1    n   2033  vs iid_T2: max|z|   4.76 chi2    110.5/20 p 1.6e-14 TV^ 0.2174 impossible 442 | vs iid_T1: max|z| 2.21 p 7.2e-01
+  2-sample dsbd     vs beam_ar : max|z|   5.86 chi2    311.8/20 p 3.1e-54 TV^ 0.4663
+  2-sample dsbd     vs iid_T2  : max|z|   4.98 chi2     62.9/20 p 2.5e-06 TV^ 0.0916
+  2-sample dsbd_wr  vs iid_T2  : max|z|   2.26 chi2     24.2/20 p 2.3e-01 TV^ 0.0605
+  2-sample dsbd_wr2 vs iid_T2  : max|z|   2.55 chi2     26.8/20 p 1.4e-01 TV^ 0.0669
+  2-sample dsbd     vs dsbd_wr2: max|z|   4.38 chi2     45.2/20 p 1.0e-03 TV^ 0.0739
+  2-sample beam_ar  vs iid_T1  : max|z|   8.25 chi2    502.5/27 p 4.7e-89 TV^ 0.5921
+
+== W2 prompt 4 'It was a': |supp T2| 5, |supp q| 7, |p_code-T2|max 0.0e+00, TV(T1,T2) 0.1821
+  exact TV(pred_code, iid_T2) = 0.0711; n for |z|=6 vs iid_T2: 4018
+  exact TV(pred_wr, iid_T2) = 0.0111; n for |z|=6 vs iid_T2: 37414
+  exact TV(pred_wr2, iid_T2) = 0.0000; n for |z|=6 vs iid_T2: 10799639444611
+  exact TV(pred_ar, iid_T2) = 0.2786; n for |z|=6 vs iid_T2: 218
+  exact TV(iid_T1, iid_T2) = 0.3311; n for |z|=6 vs iid_T2: 1437
+  dsbd      n   2033  vs iid_T2: max|z|   5.53 chi2     77.5/15 p 2.0e-10 TV^ 0.0775 impossible 0 | vs pred_code: max|z| 2.01 p 4.8e-01 | slot max|z| vs p 1.1 1.7 | branch {'refill1': 511, 'accept': 1296, 'refill0': 226}
+  dsbd_wr   n   2033  vs iid_T2: max|z|   2.06 chi2     17.1/15 p 3.2e-01 TV^ 0.0394 impossible 0 | vs pred_wr: max|z| 1.67 p 6.1e-01 | slot max|z| vs p 2.4 0.9 | branch {'accept': 1325, 'refill1': 481, 'refill0': 227}
+  dsbd_wr2  n   2033  vs iid_T2: max|z|   2.40 chi2     18.9/15 p 2.2e-01 TV^ 0.0409 impossible 0 | vs pred_wr2: max|z| 2.40 p 1.7e-01 | slot max|z| vs p 1.7 2.1 | branch {'accept': 1317, 'refill0': 247, 'refill1': 469}
+  beam_ar   n    400  vs iid_T2: max|z|   8.81 chi2    234.6/15 p 1.8e-41 TV^ 0.3274 impossible 0 | vs pred_ar: max|z| 1.92 p 3.9e-01
+  iid_T2    n   2033  vs iid_T2: max|z|   1.87 chi2     13.6/15 p 5.5e-01 TV^ 0.0297 impossible 0
+  iid_T1    n   2033  vs iid_T2: max|z| 71014.86 chi2 5043110692.3/15 p 0.0e+00 TV^ 0.3330 impossible 677 | vs iid_T1: max|z| 3.15 p 4.4e-01
+  2-sample dsbd     vs beam_ar : max|z|   6.51 chi2    177.2/12 p 1.6e-31 TV^ 0.3245
+  2-sample dsbd     vs iid_T2  : max|z|   5.23 chi2     52.7/14 p 2.1e-06 TV^ 0.0782
+  2-sample dsbd_wr  vs iid_T2  : max|z|   2.26 chi2     14.1/14 p 4.4e-01 TV^ 0.0457
+  2-sample dsbd_wr2 vs iid_T2  : max|z|   2.21 chi2     17.8/14 p 2.2e-01 TV^ 0.0551
+  2-sample dsbd     vs dsbd_wr2: max|z|   4.21 chi2     58.9/14 p 1.8e-07 TV^ 0.0979
+  2-sample beam_ar  vs iid_T1  : max|z|  11.22 chi2    429.5/23 p 1.4e-76 TV^ 0.5085
+
+== W2 prompt 5 'He looked up at the sky and': |supp T2| 3, |supp q| 6, |p_code-T2|max 8.3e-07, TV(T1,T2) 0.1192
+  exact TV(pred_code, iid_T2) = 0.0806; n for |z|=6 vs iid_T2: 3037
+  exact TV(pred_wr, iid_T2) = 0.0081; n for |z|=6 vs iid_T2: 103162
+  exact TV(pred_wr2, iid_T2) = 0.0000; n for |z|=6 vs iid_T2: 8829535530706844
+  exact TV(pred_ar, iid_T2) = 0.1828; n for |z|=6 vs iid_T2: 253
+  exact TV(iid_T1, iid_T2) = 0.2243; n for |z|=6 vs iid_T2: 1189
+  dsbd      n   2033  vs iid_T2: max|z|   5.64 chi2     56.8/5 p 5.5e-11 TV^ 0.0816 impossible 0 | vs pred_code: max|z| 2.35 p 2.4e-01 | slot max|z| vs p 1.3 2.7 | branch {'refill1': 809, 'accept': 1051, 'refill0': 173}
+  dsbd_wr   n   2033  vs iid_T2: max|z|   2.19 chi2      9.0/5 p 1.1e-01 TV^ 0.0301 impossible 0 | vs pred_wr: max|z| 1.62 p 3.0e-01 | slot max|z| vs p 0.5 2.1 | branch {'refill1': 667, 'accept': 1181, 'refill0': 185}
+  dsbd_wr2  n   2033  vs iid_T2: max|z|   1.33 chi2      3.4/5 p 6.4e-01 TV^ 0.0153 impossible 0 | vs pred_wr2: max|z| 1.33 p 6.4e-01 | slot max|z| vs p 1.4 2.3 | branch {'refill1': 669, 'accept': 1201, 'refill0': 163}
+  beam_ar   n    400  vs iid_T2: max|z|   8.33 chi2     72.7/5 p 2.8e-14 TV^ 0.2018 impossible 0 | vs pred_ar: max|z| 1.11 p 8.4e-01
+  iid_T2    n   2033  vs iid_T2: max|z|   1.49 chi2      5.0/5 p 4.1e-01 TV^ 0.0176 impossible 0
+  iid_T1    n   2033  vs iid_T2: max|z|   9.52 chi2    106.4/5 p 2.4e-21 TV^ 0.2191 impossible 444 | vs iid_T1: max|z| 2.20 p 4.4e-02
+  2-sample dsbd     vs beam_ar : max|z|   5.49 chi2     38.7/5 p 2.8e-07 TV^ 0.1496
+  2-sample dsbd     vs iid_T2  : max|z|   3.65 chi2     22.6/5 p 4.1e-04 TV^ 0.0689
+  2-sample dsbd_wr  vs iid_T2  : max|z|   1.75 chi2      4.6/5 p 4.7e-01 TV^ 0.0246
+  2-sample dsbd_wr2 vs iid_T2  : max|z|   1.34 chi2      3.4/5 p 6.3e-01 TV^ 0.0197
+  2-sample dsbd     vs dsbd_wr2: max|z|   4.27 chi2     26.4/5 p 7.5e-05 TV^ 0.0738
+  2-sample beam_ar  vs iid_T1  : max|z|  11.88 chi2    194.7/10 p 2.0e-36 TV^ 0.3112
+
+== W2 prompt 6 'Once upon a time, there was a': |supp T2| 5, |supp q| 6, |p_code-T2|max 1.0e-06, TV(T1,T2) 0.1965
+  exact TV(pred_code, iid_T2) = 0.0446; n for |z|=6 vs iid_T2: 7408
+  exact TV(pred_wr, iid_T2) = 0.0226; n for |z|=6 vs iid_T2: 17310
+  exact TV(pred_wr2, iid_T2) = 0.0000; n for |z|=6 vs iid_T2: 272727685554497
+  exact TV(pred_ar, iid_T2) = 0.3028; n for |z|=6 vs iid_T2: 309
+  exact TV(iid_T1, iid_T2) = 0.3544; n for |z|=6 vs iid_T2: 1849
+  dsbd      n   2033  vs iid_T2: max|z|   3.25 chi2     47.9/14 p 1.4e-05 TV^ 0.0625 impossible 0 | vs pred_code: max|z| 2.49 p 2.7e-01 | slot max|z| vs p 2.7 4.6 | branch {'refill1': 967, 'accept': 620, 'refill0': 446}
+  dsbd_wr   n   2033  vs iid_T2: max|z|   3.10 chi2     19.4/14 p 1.5e-01 TV^ 0.0366 impossible 0 | vs pred_wr: max|z| 1.35 p 8.4e-01 | slot max|z| vs p 1.0 1.7 | branch {'refill1': 874, 'refill0': 523, 'accept': 636}
+  dsbd_wr2  n   2033  vs iid_T2: max|z|   2.42 chi2     24.3/14 p 4.2e-02 TV^ 0.0443 impossible 0 | vs pred_wr2: max|z| 2.42 p 4.2e-02 | slot max|z| vs p 2.3 1.0 | branch {'accept': 647, 'refill0': 513, 'refill1': 873}
+  beam_ar   n    400  vs iid_T2: max|z|   6.83 chi2    181.3/14 p 3.6e-31 TV^ 0.2965 impossible 0 | vs pred_ar: max|z| 2.58 p 2.8e-01
+  iid_T2    n   2033  vs iid_T2: max|z|   1.97 chi2     19.5/14 p 1.5e-01 TV^ 0.0373 impossible 0
+  iid_T1    n   2033  vs iid_T2: max|z|   6.37 chi2    271.2/14 p 1.2e-49 TV^ 0.3601 impossible 732 | vs iid_T1: max|z| 2.15 p 5.7e-01
+  2-sample dsbd     vs beam_ar : max|z|   7.30 chi2    171.4/14 p 3.5e-29 TV^ 0.2915
+  2-sample dsbd     vs iid_T2  : max|z|   2.71 chi2     35.3/14 p 1.3e-03 TV^ 0.0738
+  2-sample dsbd_wr  vs iid_T2  : max|z|   2.55 chi2     25.6/14 p 2.9e-02 TV^ 0.0615
+  2-sample dsbd_wr2 vs iid_T2  : max|z|   2.82 chi2     23.9/14 p 4.7e-02 TV^ 0.0536
+  2-sample dsbd     vs dsbd_wr2: max|z|   3.47 chi2     36.9/14 p 7.6e-04 TV^ 0.0644
+  2-sample beam_ar  vs iid_T1  : max|z|   9.31 chi2    401.6/25 p 1.5e-69 TV^ 0.5226
+
+== W2 prompt 7 'The meeting was postponed because': |supp T2| 2, |supp q| 2, |p_code-T2|max 4.2e-07, TV(T1,T2) 0.0000
+  exact TV(pred_code, iid_T2) = 0.0859; n for |z|=6 vs iid_T2: 1209
+  exact TV(pred_wr, iid_T2) = 0.0289; n for |z|=6 vs iid_T2: 2732
+  exact TV(pred_wr2, iid_T2) = 0.0000; n for |z|=6 vs iid_T2: 5188494831136
+  exact TV(pred_ar, iid_T2) = 0.1419; n for |z|=6 vs iid_T2: 423
+  exact TV(iid_T1, iid_T2) = 0.0000; n for |z|=6 vs iid_T2: 23438354107136
+  dsbd      n   2033  vs iid_T2: max|z|   8.17 chi2     67.1/3 p 1.8e-14 TV^ 0.0902 impossible 0 | vs pred_code: max|z| 0.39 p 9.2e-01 | slot max|z| vs p 0.1 10.2 | branch {'accept': 1745, 'refill0': 109, 'refill1': 179}
+  dsbd_wr   n   2033  vs iid_T2: max|z|   8.01 chi2     67.6/3 p 1.4e-14 TV^ 0.0447 impossible 0 | vs pred_wr: max|z| 2.41 p 5.2e-02 | slot max|z| vs p 1.4 3.9 | branch {'refill0': 133, 'accept': 1721, 'refill1': 179}
+  dsbd_wr2  n   2033  vs iid_T2: max|z|   1.24 chi2      1.6/3 p 6.7e-01 TV^ 0.0069 impossible 0 | vs pred_wr2: max|z| 1.24 p 4.6e-01 | slot max|z| vs p 1.6 0.5 | branch {'accept': 1760, 'refill0': 130, 'refill1': 143}
+  beam_ar   n    400  vs iid_T2: max|z|   4.61 chi2     21.2/3 p 9.4e-05 TV^ 0.1121 impossible 0 | vs pred_ar: max|z| 1.90 p 1.2e-01
+  iid_T2    n   2032  vs iid_T2: max|z|   0.69 chi2      0.6/3 p 9.0e-01 TV^ 0.0075 impossible 0
+  iid_T1    n   2032  vs iid_T2: max|z|   1.49 chi2      2.6/3 p 4.7e-01 TV^ 0.0094 impossible 0 | vs iid_T1: max|z| 1.49 p 4.7e-01
+  2-sample dsbd     vs beam_ar : max|z|   1.44 chi2      2.7/2 p 2.5e-01 TV^ 0.0322
+  2-sample dsbd     vs iid_T2  : max|z|   6.07 chi2     37.5/2 p 7.2e-09 TV^ 0.0952
+  2-sample dsbd_wr  vs iid_T2  : max|z|   4.67 chi2     22.7/2 p 1.2e-05 TV^ 0.0423
+  2-sample dsbd_wr2 vs iid_T2  : max|z|   1.21 chi2      1.7/2 p 4.3e-01 TV^ 0.0111
+  2-sample dsbd     vs dsbd_wr2: max|z|   5.96 chi2     35.8/2 p 1.7e-08 TV^ 0.0935
+  2-sample beam_ar  vs iid_T1  : max|z|   4.54 chi2     20.7/2 p 3.2e-05 TV^ 0.1215
+
+SUMMARY max over (cfg, prompt) of max|z|:
+  dsbd                            8.17  over 8 (cfg, prompt) pairs
+  dsbd|pred_code                  2.49  over 8 (cfg, prompt) pairs
+  dsbd_wr                         8.01  over 8 (cfg, prompt) pairs
+  dsbd_wr|pred_wr                 2.41  over 8 (cfg, prompt) pairs
+  dsbd_wr2                        2.42  over 8 (cfg, prompt) pairs
+  dsbd_wr2|pred_wr2               2.42  over 8 (cfg, prompt) pairs
+  beam_ar                         8.81  over 8 (cfg, prompt) pairs
+  beam_ar|pred_ar                 2.58  over 8 (cfg, prompt) pairs
+  iid_T2                          3.94  over 8 (cfg, prompt) pairs
+  iid_T1                       71014.86  over 8 (cfg, prompt) pairs
+  iid_T1|iid_T1                   3.15  over 8 (cfg, prompt) pairs
+  2s dsbd~beam_ar                 7.30  over 8 (cfg, prompt) pairs
+  2s dsbd~iid_T2                  6.07  over 8 (cfg, prompt) pairs
+  2s dsbd_wr~iid_T2               4.67  over 8 (cfg, prompt) pairs
+  2s dsbd_wr2~iid_T2              2.87  over 8 (cfg, prompt) pairs
+  2s dsbd~dsbd_wr2                5.96  over 8 (cfg, prompt) pairs
+  2s beam_ar~iid_T1              11.88  over 8 (cfg, prompt) pairs
+COMBINED one-sample chi2 over prompts (sum of chi2, sum of df):
+  W2 beam_ar   vs iid_T2    chi2    1588.2 /  101  p 1.16e-265
+  W2 beam_ar   vs pred_ar   chi2      56.9 /   57  p 4.77e-01
+  W2 dsbd      vs iid_T2    chi2     537.3 /  101  p 1.08e-60
+  W2 dsbd      vs pred_code chi2      96.8 /   98  p 5.14e-01
+  W2 dsbd_wr   vs iid_T2    chi2     166.2 /  101  p 4.72e-05
+  W2 dsbd_wr   vs pred_wr   chi2      84.8 /   98  p 8.26e-01
+  W2 dsbd_wr2  vs iid_T2    chi2      97.0 /  101  p 5.94e-01
+  W2 dsbd_wr2  vs pred_wr2  chi2      97.0 /   98  p 5.10e-01
+  W2 iid_T1    vs iid_T1    chi2     176.7 /  183  p 6.17e-01
+  W2 iid_T1    vs iid_T2    chi2 8581874095.2 /  101  p 0.00e+00
+  W2 iid_T2    vs iid_T2    chi2     121.8 /  101  p 7.82e-02
+
+real	141m42.255s
+user	555m35.398s
+sys	0m19.517s

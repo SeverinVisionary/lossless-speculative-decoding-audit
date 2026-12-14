@@ -1,0 +1,26 @@
+[W1124 20:57:49.486878572 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29500 (errno: 97 - Address family not supported by protocol).
+[W1124 20:57:52.267302777 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29500 (errno: 97 - Address family not supported by protocol).
+[W1124 20:57:52.358855608 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29500 (errno: 97 - Address family not supported by protocol).
+C4 pearl: processes 2 (DistributedType.MULTI_CPU), threads 1, models ('HuggingFaceTB/SmolLM2-135M', 'HuggingFaceTB/SmolLM2-360M') revisions ['93efa2f097d58c2a74874c7e644dbc9b0cee75a2', None], V 49152, N 1500 from 3000
+[21:01:58] 75/1500 (245s)
+[21:05:55] 150/1500 (482s)
+[21:10:03] 225/1500 (729s)
+[21:14:09] 300/1500 (976s)
+[21:18:14] 375/1500 (1220s)
+[21:22:22] 450/1500 (1469s)
+[21:26:28] 525/1500 (1714s)
+[21:30:29] 600/1500 (1956s)
+[21:34:35] 675/1500 (2202s)
+[21:38:41] 750/1500 (2447s)
+[21:42:41] 825/1500 (2688s)
+[21:46:45] 900/1500 (2932s)
+[21:50:44] 975/1500 (3171s)
+[21:54:42] 1050/1500 (3409s)
+[21:58:50] 1125/1500 (3657s)
+[22:02:51] 1200/1500 (3898s)
+[22:06:43] 1275/1500 (4130s)
+[22:10:47] 1350/1500 (4374s)
+[22:14:45] 1425/1500 (4611s)
+[22:18:36] 1500/1500 (4842s)
+DONE 1500 in 4842s
+group 0 exit 0

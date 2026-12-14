@@ -1,0 +1,3 @@
+Target model loaded
+Draft model loaded
+config myhawkes: gamma 60, num_marks 1, encoder attnhp, N 20000/arm, arms ['shipped', 'fixn', 'ar']

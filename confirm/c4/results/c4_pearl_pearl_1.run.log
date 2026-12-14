@@ -1,0 +1,13 @@
+c4_pearl_1: trajectories [3000, 6000) in 2 groups, nproc 4
+==> confirm/c4/results/c4_pearl_1_g0.log <==
+DONE 1500 in 4842s
+group 0 exit 0
+
+==> confirm/c4/results/c4_pearl_1_g1.log <==
+DONE 1500 in 4871s
+group 1 exit 0
+pearl    traj 3000 pairs 4611 reused-seed 4611 identical-U 4611 | PRIMARY max|cell z| 57.16 | below-diag z +11.68 | acc(t+1) 0.8052 vs exact 0.7172, O-E z +19.84 | check failures 0
+
+real	81m40.457s
+user	274m11.258s
+sys	2m52.470s

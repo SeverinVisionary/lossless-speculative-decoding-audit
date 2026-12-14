@@ -1,0 +1,7 @@
+shipped (case B): N=200000 mean rounds to commit 4 tokens 1.7457 (se 0.0017); tokens/round 2.2914; shim-rate 5.7e-06; law max|z| S1 2.60 S2 2.15
+fixed (redraw from recorded vector): N=200000 mean rounds to commit 4 tokens 1.7219 (se 0.0016); tokens/round 2.3230; shim-rate 2.9e-06; law max|z| S1 2.73 S2 1.97
+gain of shipped rule over fix: -0.0316 tokens/round (-1.36 % throughput in rounds)
+
+real	29m32.099s
+user	29m6.153s
+sys	0m6.207s

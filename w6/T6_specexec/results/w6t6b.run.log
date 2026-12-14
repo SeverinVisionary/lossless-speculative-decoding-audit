@@ -1,0 +1,10 @@
+case b2 N=200000 {'temperature': 0.6, 'top_p': 0.5, 'max_n_beams': 4, 'max_beam_len': 3, 'replacement': False}: first-token freq [0.09301, 0.5016, 0.1422, 0.24062, 0.00867, 0.0139] target [0.0923, 0.50189, 0.1424, 0.24087, 0.00858, 0.01396] TV 0.00081 max|z| 1.10 | two-token TV 0.00350 max|z| 2.01 | ctx anomalies 0 | 1049s
+  info: TV(code top-p target, standard nucleus target) first token = 0.49811
+case bP N=200000 {'temperature': 1.0, 'top_p': 1.0, 'max_n_beams': 3, 'max_beam_len': 2, 'replacement': False}: first-token freq [0.11605, 0.3927, 0.17463, 0.24726, 0.0255, 0.04386] target [0.13514, 0.37328, 0.1753, 0.24029, 0.03249, 0.04351] TV 0.02675 max|z| 24.97 | two-token TV 0.02735 max|z| 15.12 | ctx anomalies 0 | 822s
+case c1 N=200000 {'temperature': 1.0, 'top_p': 1.0, 'max_n_beams': 3, 'max_beam_len': 2, 'replacement': True}: first-token freq [0.15096, 0.35532, 0.17688, 0.23393, 0.03902, 0.0439] target [0.13514, 0.37328, 0.1753, 0.24029, 0.03249, 0.04351] TV 0.02432 max|z| 20.69 | two-token TV 0.02493 max|z| 19.11 | ctx anomalies 0 | 809s
+case c2 N=200000 {'temperature': 0.6, 'top_p': 0.5, 'max_n_beams': 4, 'max_beam_len': 3, 'replacement': True}: first-token freq [0.08896, 0.51197, 0.14115, 0.23562, 0.00841, 0.01389] target [0.0923, 0.50189, 0.1424, 0.24087, 0.00858, 0.01396] TV 0.01008 max|z| 9.02 | two-token TV 0.01037 max|z| 4.91 | ctx anomalies 0 | 1060s
+  info: TV(code top-p target, standard nucleus target) first token = 0.49811
+
+real	62m22.427s
+user	61m46.369s
+sys	0m0.576s

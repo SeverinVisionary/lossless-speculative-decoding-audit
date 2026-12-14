@@ -1,0 +1,26 @@
+N=3 depth=1 bootstrap=uniform uniform_mix=0   : TV stated 0  code 0  relaxed(lambda=1/4) 0.1374
+N=3 depth=1 bootstrap=uniform uniform_mix=1/10: TV stated 0  code 0  relaxed(lambda=1/4) 0.1340
+N=3 depth=1 bootstrap=target  uniform_mix=0   : TV stated 0  code 0  relaxed(lambda=1/4) 0.1287
+N=3 depth=1 bootstrap=target  uniform_mix=1/10: TV stated 0  code 0  relaxed(lambda=1/4) 0.1167
+N=3 depth=2 bootstrap=uniform uniform_mix=0   : TV stated 0  code 0  relaxed(lambda=1/4) 0.1219
+N=3 depth=2 bootstrap=uniform uniform_mix=1/10: TV stated 0  code 0  relaxed(lambda=1/4) 0.0725
+N=3 depth=2 bootstrap=target  uniform_mix=0   : TV stated 0  code 0  relaxed(lambda=1/4) 0.0769
+N=3 depth=2 bootstrap=target  uniform_mix=1/10: TV stated 0  code 0  relaxed(lambda=1/4) 0.1317
+N=3 depth=3 bootstrap=uniform uniform_mix=0   : TV stated 0  code 0  relaxed(lambda=1/4) 0.1203
+N=3 depth=3 bootstrap=uniform uniform_mix=1/10: TV stated 0  code 0  relaxed(lambda=1/4) 0.1221
+N=3 depth=3 bootstrap=target  uniform_mix=0   : TV stated 0  code 0  relaxed(lambda=1/4) 0.1383
+N=3 depth=3 bootstrap=target  uniform_mix=1/10: TV stated 0  code 0  relaxed(lambda=1/4) 0.0894
+N=2 depth=1 bootstrap=uniform uniform_mix=0   : TV stated 0  code 0  relaxed(lambda=1/4) 0.1091
+N=2 depth=1 bootstrap=uniform uniform_mix=1/10: TV stated 0  code 0  relaxed(lambda=1/4) 0.1452
+N=2 depth=1 bootstrap=target  uniform_mix=0   : TV stated 0  code 0  relaxed(lambda=1/4) 0.0938
+N=2 depth=1 bootstrap=target  uniform_mix=1/10: TV stated 0  code 0  relaxed(lambda=1/4) 0.0563
+N=2 depth=2 bootstrap=uniform uniform_mix=0   : TV stated 0  code 0  relaxed(lambda=1/4) 0.0645
+N=2 depth=2 bootstrap=uniform uniform_mix=1/10: TV stated 0  code 0  relaxed(lambda=1/4) 0.0661
+N=2 depth=2 bootstrap=target  uniform_mix=0   : TV stated 0  code 0  relaxed(lambda=1/4) 0.1192
+N=2 depth=2 bootstrap=target  uniform_mix=1/10: TV stated 0  code 0  relaxed(lambda=1/4) 0.1003
+N=2 depth=3 bootstrap=uniform uniform_mix=0   : TV stated 0  code 0  relaxed(lambda=1/4) 0.1115
+N=2 depth=3 bootstrap=uniform uniform_mix=1/10: TV stated 0  code 0  relaxed(lambda=1/4) 0.0866
+N=2 depth=3 bootstrap=target  uniform_mix=0   : TV stated 0  code 0  relaxed(lambda=1/4) 0.0892
+N=2 depth=3 bootstrap=target  uniform_mix=1/10: TV stated 0  code 0  relaxed(lambda=1/4) 0.0900
+200 random rate tables (configs cycled): max TV stated 0, code 0, relaxed 0.1655
+python3 -I toy_marked_path.py  10.76s user 0.19s system 27% cpu 40.140 total

@@ -1,0 +1,6 @@
+models HuggingFaceTB/SmolLM2-135M -> HuggingFaceTB/SmolLM2-360M  V=49152  prompt lengths [10, 18, 9, 11, 10, 11, 19, 22, 9, 9, 11, 15, 12, 10, 13, 11]
+control shard 2: 6495 trajectories in 10201 s -> w7/results/control_s2.json
+
+real	170m24.170s
+user	667m2.090s
+sys	4m14.587s

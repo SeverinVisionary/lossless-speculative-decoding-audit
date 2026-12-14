@@ -1,0 +1,11 @@
+case 1: g_T=['1/2', '3/10', '1/5'] g_D=['1/5', '3/10', '1/2'] f_T=['3/4', '1/4'] f_D=['1/4', '3/4']  TV(repaired, target) = 0
+  gamma= 1: TV(code, target) joint 0.3500  interval 0.0000  type 0.3500
+  gamma= 2: TV(code, target) joint 0.2875  interval 0.1500  type 0.2450
+  gamma= 5: TV(code, target) joint 0.3800  interval 0.3800  type 0.0840
+  gamma=10: TV(code, target) joint 0.4798  interval 0.4798  type 0.0141
+case 2 (same intervals): g_T=['1/3', '1/3', '1/3'] g_D=['1/3', '1/3', '1/3'] f_T=['3/4', '1/4'] f_D=['1/4', '3/4']  TV(repaired, target) = 0
+  gamma= 1: TV(code, target) joint 0.5000  interval 0.0000  type 0.5000
+  gamma= 2: TV(code, target) joint 0.5000  interval 0.0000  type 0.5000
+  gamma= 5: TV(code, target) joint 0.5000  interval 0.0000  type 0.5000
+  gamma=10: TV(code, target) joint 0.5000  interval 0.0000  type 0.5000
+200 random cases: repaired TV 0 in all; max interval-marginal TV(code) gamma=1 0.0000, gamma=10 0.6223

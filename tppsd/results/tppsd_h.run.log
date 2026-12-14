@@ -1,0 +1,11 @@
+config myhawkes: 4 shards, 10000 trajectories per arm
+shipped  t_lag      max|z|  82.73 at group (1, 1) bin 10; events 160000; bin10 z by group +82.7 -24.1 -27.8 -28.2 -17.3; bin1 +9.6 +39.9 +40.8 +36.8 +18.1
+shipped  t_trained  max|z| 105.50 at group (1, 1) bin 10; events 160000; bin10 z by group +105.5 -24.0 -27.7 -28.2 -17.1; bin1 +8.6 +39.7 +40.8 +36.8 +18.1
+fixn     t_lag      max|z|   2.70 at group (2, 2) bin 8; events 160000; bin10 z by group -1.5 +0.2 +2.3 +1.0 -0.8; bin1 -0.3 +0.4 -1.8 +0.3 +0.5
+fixn     t_trained  max|z|  10.73 at group (1, 1) bin 10; events 160000; bin10 z by group +10.7 +0.2 +2.3 +1.1 -0.5; bin1 -2.3 +0.4 -1.8 +0.3 +0.6
+ar       t_lag      max|z|   2.47 at group (3, 4) bin 2; events 160000; bin10 z by group -1.3 +1.8 -0.3 +0.9 -0.6; bin1 -0.1 -0.7 +1.6 -2.2 -1.1
+ar       t_trained  max|z|  12.20 at group (1, 1) bin 10; events 160000; bin10 z by group +12.2 +1.8 -0.2 +1.0 -0.3; bin1 -1.5 -0.7 +1.6 -2.2 -1.0
+
+real	57m33.180s
+user	223m36.598s
+sys	0m4.166s

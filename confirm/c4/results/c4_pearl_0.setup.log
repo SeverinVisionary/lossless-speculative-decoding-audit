@@ -1,0 +1,17 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+transformers 4.55.4 accelerate 1.16.0 torch 2.15.0+cpu gloo True
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  5.51it/s]
+Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:01,  4.25it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  2.72it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  2.72it/s]
+HuggingFaceTB/SmolLM2-135M <root>/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M/snapshots/93efa2f097d58c2a74874c7e644dbc9b0cee75a2
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:00,  8.74it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  2.72it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  2.72it/s]
+HuggingFaceTB/SmolLM2-360M <root>/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-360M/snapshots/f8027fd0eaeea54caa13c31d31b9fdc459c38b49
+c4_pearl_0: trajectories [0, 3000) in 2 groups, nproc 4

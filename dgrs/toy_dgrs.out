@@ -1,0 +1,26 @@
+seed 20261121, N = 1,000,000 per arm
+1-D scalar rule (target N(delta,1)):
+delta  K | TV stated (quad) max|G_code-G_quad| | code: KS*sqrtN max|z| z_mean    acc | RMC: KS*sqrtN max|z| | direct: KS*sqrtN max|z|
+  0.3  1 |         1.29e-18           7.20e-12 |          0.815   2.15   0.99 0.8809 |         0.815   2.14 |            0.953   2.71   (theory acc 1-G_K+1 = 0.8808)
+  0.3  2 |         1.31e-17           7.20e-12 |          0.834   2.79   0.32 0.9247 |         0.834   2.81 |            1.668   2.34   (theory acc 1-G_K+1 = 0.9245)
+  0.3  4 |         1.76e-17           7.20e-12 |          0.884   1.94  -1.27 0.9561 |         0.836   2.08 |            0.952   2.53   (theory acc 1-G_K+1 = 0.9559)
+  0.3  8 |         2.52e-17           7.20e-12 |          0.640   2.97   0.10 0.9756 |         0.652   3.09 |            0.952   2.24   (theory acc 1-G_K+1 = 0.9758)
+  1.0  1 |         2.60e-18           1.30e-11 |          1.407   2.28  -1.88 0.6178 |         1.407   2.28 |            0.862   2.46   (theory acc 1-G_K+1 = 0.6171)
+  1.0  2 |         1.55e-17           1.30e-11 |          0.769   2.17   0.70 0.7130 |         0.742   2.36 |            0.947   3.13   (theory acc 1-G_K+1 = 0.7136)
+  1.0  4 |         1.49e-17           1.30e-11 |          0.851   3.14   0.44 0.7972 |         0.657   3.14 |            1.211   2.80   (theory acc 1-G_K+1 = 0.7978)
+  1.0  8 |         2.24e-17           1.30e-11 |          1.034   2.30   1.45 0.8646 |         0.883   1.97 |            0.765   2.71   (theory acc 1-G_K+1 = 0.8643)
+  2.5  1 |         1.88e-18           4.33e-11 |          1.067   2.60   0.90 0.2106 |         1.137   2.79 |            0.652   2.26   (theory acc 1-G_K+1 = 0.2113)
+  2.5  2 |         5.21e-18           4.33e-11 |          1.046   2.13   1.46 0.2771 |         1.054   2.23 |            1.176   2.79   (theory acc 1-G_K+1 = 0.2781)
+  2.5  4 |         8.15e-18           4.33e-11 |          1.375   2.32   0.74 0.3532 |         0.847   2.31 |            0.994   3.53   (theory acc 1-G_K+1 = 0.3539)
+  2.5  8 |         1.48e-17           4.33e-11 |          0.900   2.09   1.27 0.4345 |         0.790   2.44 |            0.782   2.51   (theory acc 1-G_K+1 = 0.4353)
+
+3-D, orthogonal component policy (K = 4, delta = 1.0, sigma = 0.7); PIT of chi^2_3 of whitened output,
+plus |corr| between the projected and orthogonal parts of the output:
+               first: chi2 PIT KS*sqrtN 1.251 max|z| 2.62; projected PIT KS*sqrtN 1.154; max|corr| 6.2e-04, squares 1.3e-03 (1/sqrtN = 1.0e-03); rejected fraction 0.2015
+  nearest_projection: chi2 PIT KS*sqrtN 0.720 max|z| 2.73; projected PIT KS*sqrtN 0.609; max|corr| 2.0e-03, squares 6.3e-04 (1/sqrtN = 1.0e-03); rejected fraction 0.2024
+
+Tree walk (sampler.py L187-367), K = 2, L = 2, N_steps = 4, target m_q(y) = (1 - g) y, sigma = 0.5,
+proposal mean y_u + g*b(y_ref) with b(y) = -y and y_ref the state before the round root (delayed drift):
+  Y_4: KS*sqrtN 0.918 max|z| 2.80 z_mean 0.44; Y_2: KS*sqrtN 0.676 max|z| 2.37
+
+Reference: KS*sqrtN under H0 has median ~0.83 and 99th percentile ~1.63; max|z| over 50 bins has 99th pct ~3.5.

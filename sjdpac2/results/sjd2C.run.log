@@ -1,0 +1,6 @@
+source sha256 aefde379e207fdfa89dcca96786ebc5ab24da214f1664ded1fb846f02d7b4441
+launcher.sh: line 26:   418 Killed                  timeout 12000 $C
+
+real	126m26.780s
+user	70m48.377s
+sys	26m53.518s

@@ -1,0 +1,1 @@
+pearl    traj 3000 pairs 4611 reused-seed 4611 identical-U 4611 | PRIMARY max|cell z| 57.16 | below-diag z +11.68 | acc(t+1) 0.8052 vs exact 0.7172, O-E z +19.84 | check failures 0

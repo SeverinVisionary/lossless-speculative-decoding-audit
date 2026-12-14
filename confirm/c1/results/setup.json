@@ -1,0 +1,231 @@
+{
+ "stages": {
+  "install_s": 14,
+  "load_s": 80
+ },
+ "pins": {
+  "repo": "0ff3ff71475ca148f2dfb7545e0de5caf5c67b39",
+  "draft": [
+   "JackFram/llama-68m",
+   "9de84537b6aa98de634ad0fbb1608e9d6a019355"
+  ],
+  "target": [
+   "meta-llama/Llama-2-7b-hf",
+   "01c7f73d771dfac7d292323805ebc428287df4f9"
+  ],
+  "cnn": [
+   "abisee/cnn_dailymail",
+   "96df5e686bee6baa90b8bee7c28b81fa3fa6223d"
+  ],
+  "growmaps": {
+   "sequoia": "A100_growmaps/68m_7b/growmaps/A100-CNN-68m-7b-stochastic.pt",
+   "specinfer": "built here: SpecInfer 5x8 (5 independent chains of 8), as w10"
+  }
+ },
+ "authors_config": {
+  "T": 0.6,
+  "P": 1.0,
+  "M": 384,
+  "dtype": "float16"
+ },
+ "pos_groups": [
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   9,
+   16
+  ]
+ ],
+ "gpu": "NVIDIA L4, 23034 MiB",
+ "hf_auth": "hf-token-file",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.55.4",
+  "numpy": "2.4.6"
+ },
+ "n_prompts": 200,
+ "prompts_skipped": 0,
+ "prompt_ids_sha256": "dda39ae1e8a6b2917c58159d8b1132a9541f822c6334f05417a45bec633fb604",
+ "rotary_fixed": [
+  2,
+  32
+ ],
+ "gpu_mem_after_load_gb": 13.95,
+ "tree": {
+  "sequoia": {
+   "size": 128,
+   "draft_step": 6,
+   "branches": [
+    19,
+    31,
+    34,
+    27,
+    16,
+    0
+   ]
+  },
+  "specinfer": {
+   "size": 41,
+   "draft_step": 9,
+   "branches": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  }
+ },
+ "draft_graphs_captured": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121,
+  122,
+  123,
+  124,
+  125,
+  126,
+  127,
+  128
+ ],
+ "preflight": {
+  "draft_engine_vs_hf_max_abs_logit_diff": 0.0234,
+  "target_prompt0_nll": 2.017
+ }
+}

@@ -1,0 +1,70 @@
+[c5g 2026-11-25T02:02:14Z] GPU: 'NVIDIA L4, 23034 MiB'
+[c5g 2026-11-25T02:02:14Z] $ /usr/bin/python3 -m pip install -q transformers==4.55.0 accelerate==1.9.0 datasets hf_transfer
+[c5g 2026-11-25T02:02:37Z] self-test of the conditional law: ok=True (worked example and MC cases)
+[c5g 2026-11-25T02:02:38Z] sha256 OK: 4 files @ a9d04291
+[c5g 2026-11-25T02:07:06Z] sweep 0 prompt 54 traj {'shipped': 55, 'fix': 55, 'ar': 55} events {'shipped': 23, 'fix': 22} errors 0 elapsed 0.05 h
+[c5g 2026-11-25T02:10:08Z] sweep 0 prompt 111 traj {'shipped': 112, 'fix': 112, 'ar': 112} events {'shipped': 39, 'fix': 45} errors 0 elapsed 0.10 h
+[c5g 2026-11-25T02:13:09Z] sweep 0 prompt 168 traj {'shipped': 169, 'fix': 169, 'ar': 169} events {'shipped': 62, 'fix': 71} errors 0 elapsed 0.15 h
+[c5g 2026-11-25T02:16:11Z] sweep 1 prompt 25 traj {'shipped': 226, 'fix': 226, 'ar': 226} events {'shipped': 83, 'fix': 85} errors 0 elapsed 0.20 h
+[c5g 2026-11-25T02:19:08Z] partial dump written
+[c5g 2026-11-25T02:19:11Z] sweep 1 prompt 81 traj {'shipped': 282, 'fix': 282, 'ar': 282} events {'shipped': 109, 'fix': 101} errors 0 elapsed 0.25 h
+[c5g 2026-11-25T02:22:13Z] sweep 1 prompt 138 traj {'shipped': 339, 'fix': 339, 'ar': 339} events {'shipped': 130, 'fix': 117} errors 0 elapsed 0.30 h
+[c5g 2026-11-25T02:25:14Z] sweep 1 prompt 195 traj {'shipped': 396, 'fix': 396, 'ar': 396} events {'shipped': 158, 'fix': 143} errors 0 elapsed 0.35 h
+[c5g 2026-11-25T02:28:17Z] sweep 2 prompt 52 traj {'shipped': 453, 'fix': 453, 'ar': 453} events {'shipped': 172, 'fix': 159} errors 0 elapsed 0.40 h
+[c5g 2026-11-25T02:31:18Z] sweep 2 prompt 109 traj {'shipped': 510, 'fix': 510, 'ar': 510} events {'shipped': 184, 'fix': 171} errors 0 elapsed 0.45 h
+[c5g 2026-11-25T02:34:12Z] partial dump written
+[c5g 2026-11-25T02:34:19Z] sweep 2 prompt 165 traj {'shipped': 566, 'fix': 566, 'ar': 566} events {'shipped': 210, 'fix': 192} errors 0 elapsed 0.50 h
+[c5g 2026-11-25T02:37:21Z] sweep 3 prompt 22 traj {'shipped': 623, 'fix': 623, 'ar': 623} events {'shipped': 226, 'fix': 215} errors 0 elapsed 0.55 h
+[c5g 2026-11-25T02:40:23Z] sweep 3 prompt 79 traj {'shipped': 680, 'fix': 680, 'ar': 680} events {'shipped': 251, 'fix': 238} errors 0 elapsed 0.61 h
+[c5g 2026-11-25T02:43:25Z] sweep 3 prompt 136 traj {'shipped': 737, 'fix': 737, 'ar': 737} events {'shipped': 268, 'fix': 249} errors 0 elapsed 0.66 h
+[c5g 2026-11-25T02:46:27Z] sweep 3 prompt 193 traj {'shipped': 794, 'fix': 794, 'ar': 794} events {'shipped': 297, 'fix': 271} errors 0 elapsed 0.71 h
+[c5g 2026-11-25T02:49:16Z] partial dump written
+[c5g 2026-11-25T02:49:29Z] sweep 4 prompt 49 traj {'shipped': 850, 'fix': 850, 'ar': 850} events {'shipped': 312, 'fix': 284} errors 0 elapsed 0.76 h
+[c5g 2026-11-25T02:52:31Z] sweep 4 prompt 106 traj {'shipped': 907, 'fix': 907, 'ar': 907} events {'shipped': 331, 'fix': 303} errors 0 elapsed 0.81 h
+[c5g 2026-11-25T02:55:33Z] sweep 4 prompt 163 traj {'shipped': 964, 'fix': 964, 'ar': 964} events {'shipped': 358, 'fix': 327} errors 0 elapsed 0.86 h
+[c5g 2026-11-25T02:58:36Z] sweep 5 prompt 20 traj {'shipped': 1021, 'fix': 1021, 'ar': 1021} events {'shipped': 379, 'fix': 343} errors 0 elapsed 0.91 h
+[c5g 2026-11-25T03:01:38Z] sweep 5 prompt 77 traj {'shipped': 1078, 'fix': 1078, 'ar': 1078} events {'shipped': 398, 'fix': 364} errors 0 elapsed 0.96 h
+[c5g 2026-11-25T03:04:21Z] partial dump written
+[c5g 2026-11-25T03:04:40Z] sweep 5 prompt 133 traj {'shipped': 1134, 'fix': 1134, 'ar': 1134} events {'shipped': 415, 'fix': 387} errors 0 elapsed 1.01 h
+[c5g 2026-11-25T03:07:41Z] sweep 5 prompt 190 traj {'shipped': 1191, 'fix': 1191, 'ar': 1191} events {'shipped': 433, 'fix': 408} errors 0 elapsed 1.06 h
+[c5g 2026-11-25T03:10:44Z] sweep 6 prompt 47 traj {'shipped': 1248, 'fix': 1248, 'ar': 1248} events {'shipped': 453, 'fix': 420} errors 0 elapsed 1.11 h
+[c5g 2026-11-25T03:13:46Z] sweep 6 prompt 104 traj {'shipped': 1305, 'fix': 1305, 'ar': 1305} events {'shipped': 473, 'fix': 445} errors 0 elapsed 1.16 h
+[c5g 2026-11-25T03:16:47Z] sweep 6 prompt 161 traj {'shipped': 1362, 'fix': 1362, 'ar': 1362} events {'shipped': 490, 'fix': 467} errors 0 elapsed 1.21 h
+[c5g 2026-11-25T03:19:30Z] partial dump written
+[c5g 2026-11-25T03:19:49Z] sweep 7 prompt 16 traj {'shipped': 1417, 'fix': 1417, 'ar': 1417} events {'shipped': 509, 'fix': 483} errors 0 elapsed 1.26 h
+[c5g 2026-11-25T03:22:52Z] sweep 7 prompt 73 traj {'shipped': 1474, 'fix': 1474, 'ar': 1474} events {'shipped': 531, 'fix': 501} errors 0 elapsed 1.31 h
+[c5g 2026-11-25T03:25:53Z] sweep 7 prompt 130 traj {'shipped': 1531, 'fix': 1531, 'ar': 1531} events {'shipped': 546, 'fix': 513} errors 0 elapsed 1.36 h
+[c5g 2026-11-25T03:28:56Z] sweep 7 prompt 187 traj {'shipped': 1588, 'fix': 1588, 'ar': 1588} events {'shipped': 571, 'fix': 541} errors 0 elapsed 1.41 h
+[c5g 2026-11-25T03:31:58Z] sweep 8 prompt 44 traj {'shipped': 1645, 'fix': 1645, 'ar': 1645} events {'shipped': 588, 'fix': 555} errors 0 elapsed 1.47 h
+[c5g 2026-11-25T03:34:37Z] partial dump written
+[c5g 2026-11-25T03:35:00Z] sweep 8 prompt 99 traj {'shipped': 1700, 'fix': 1700, 'ar': 1700} events {'shipped': 603, 'fix': 572} errors 0 elapsed 1.52 h
+[c5g 2026-11-25T03:38:01Z] sweep 8 prompt 156 traj {'shipped': 1757, 'fix': 1757, 'ar': 1757} events {'shipped': 622, 'fix': 583} errors 0 elapsed 1.57 h
+[c5g 2026-11-25T03:41:04Z] sweep 9 prompt 13 traj {'shipped': 1814, 'fix': 1814, 'ar': 1814} events {'shipped': 640, 'fix': 599} errors 0 elapsed 1.62 h
+[c5g 2026-11-25T03:44:06Z] sweep 9 prompt 70 traj {'shipped': 1871, 'fix': 1871, 'ar': 1871} events {'shipped': 657, 'fix': 619} errors 0 elapsed 1.67 h
+[c5g 2026-11-25T03:47:07Z] sweep 9 prompt 127 traj {'shipped': 1928, 'fix': 1928, 'ar': 1928} events {'shipped': 677, 'fix': 635} errors 0 elapsed 1.72 h
+[c5g 2026-11-25T03:49:48Z] partial dump written
+[c5g 2026-11-25T03:50:10Z] sweep 9 prompt 182 traj {'shipped': 1983, 'fix': 1983, 'ar': 1983} events {'shipped': 707, 'fix': 658} errors 0 elapsed 1.77 h
+[c5g 2026-11-25T03:53:13Z] sweep 10 prompt 39 traj {'shipped': 2040, 'fix': 2040, 'ar': 2040} events {'shipped': 730, 'fix': 685} errors 0 elapsed 1.82 h
+[c5g 2026-11-25T03:56:14Z] sweep 10 prompt 96 traj {'shipped': 2097, 'fix': 2097, 'ar': 2097} events {'shipped': 755, 'fix': 706} errors 0 elapsed 1.87 h
+[c5g 2026-11-25T03:59:16Z] sweep 10 prompt 153 traj {'shipped': 2154, 'fix': 2154, 'ar': 2154} events {'shipped': 776, 'fix': 730} errors 0 elapsed 1.92 h
+[c5g 2026-11-25T04:02:19Z] sweep 11 prompt 10 traj {'shipped': 2211, 'fix': 2211, 'ar': 2211} events {'shipped': 794, 'fix': 752} errors 0 elapsed 1.97 h
+[c5g 2026-11-25T04:04:58Z] partial dump written
+[c5g 2026-11-25T04:05:20Z] sweep 11 prompt 64 traj {'shipped': 2265, 'fix': 2265, 'ar': 2265} events {'shipped': 808, 'fix': 774} errors 0 elapsed 2.02 h
+[c5g 2026-11-25T04:08:21Z] sweep 11 prompt 121 traj {'shipped': 2322, 'fix': 2322, 'ar': 2322} events {'shipped': 826, 'fix': 791} errors 0 elapsed 2.07 h
+[c5g 2026-11-25T04:11:23Z] sweep 11 prompt 178 traj {'shipped': 2379, 'fix': 2379, 'ar': 2379} events {'shipped': 850, 'fix': 814} errors 0 elapsed 2.12 h
+[c5g 2026-11-25T04:14:26Z] sweep 12 prompt 35 traj {'shipped': 2436, 'fix': 2436, 'ar': 2436} events {'shipped': 873, 'fix': 833} errors 0 elapsed 2.17 h
+[c5g 2026-11-25T04:17:28Z] sweep 12 prompt 92 traj {'shipped': 2493, 'fix': 2493, 'ar': 2493} events {'shipped': 899, 'fix': 848} errors 0 elapsed 2.22 h
+[c5g 2026-11-25T04:20:07Z] partial dump written
+[c5g 2026-11-25T04:20:30Z] sweep 12 prompt 146 traj {'shipped': 2547, 'fix': 2547, 'ar': 2547} events {'shipped': 918, 'fix': 865} errors 0 elapsed 2.27 h
+[c5g 2026-11-25T04:23:30Z] sweep 13 prompt 3 traj {'shipped': 2604, 'fix': 2604, 'ar': 2604} events {'shipped': 944, 'fix': 884} errors 0 elapsed 2.32 h
+[c5g 2026-11-25T04:26:33Z] sweep 13 prompt 60 traj {'shipped': 2661, 'fix': 2661, 'ar': 2661} events {'shipped': 958, 'fix': 905} errors 0 elapsed 2.37 h
+[c5g 2026-11-25T04:29:35Z] sweep 13 prompt 117 traj {'shipped': 2718, 'fix': 2718, 'ar': 2718} events {'shipped': 982, 'fix': 924} errors 0 elapsed 2.43 h
+[c5g 2026-11-25T04:32:36Z] sweep 13 prompt 174 traj {'shipped': 2775, 'fix': 2775, 'ar': 2775} events {'shipped': 1004, 'fix': 948} errors 0 elapsed 2.48 h
+[c5g 2026-11-25T04:35:18Z] partial dump written
+[c5g 2026-11-25T04:35:37Z] sweep 14 prompt 27 traj {'shipped': 2828, 'fix': 2828, 'ar': 2828} events {'shipped': 1033, 'fix': 969} errors 0 elapsed 2.53 h
+[c5g 2026-11-25T04:38:39Z] sweep 14 prompt 84 traj {'shipped': 2885, 'fix': 2885, 'ar': 2885} events {'shipped': 1055, 'fix': 991} errors 0 elapsed 2.58 h
+[c5g 2026-11-25T04:41:40Z] sweep 14 prompt 141 traj {'shipped': 2942, 'fix': 2942, 'ar': 2942} events {'shipped': 1078, 'fix': 1010} errors 0 elapsed 2.63 h
+[c5g 2026-11-25T04:44:42Z] sweep 14 prompt 198 traj {'shipped': 2999, 'fix': 2999, 'ar': 2999} events {'shipped': 1106, 'fix': 1033} errors 0 elapsed 2.68 h
+[c5g 2026-11-25T04:44:46Z] generation stopped: n_reached; trajectories {'shipped': 3000, 'fix': 3000, 'ar': 3000}; events {'shipped': 1106, 'fix': 1033}; checks {'verify_calls': 24163, 'events': 2139, 'T_in_DA': 0, 'fix_emit_ne_T': 0, 'p_rows_maxdiff': 0.0, 'q_rows_distinct_max': 1, 'alive_empty': 0, 'logits_dtype': 'torch.bfloat16'}
+[c5g 2026-11-25T04:44:57Z] partial dump written
+[c5g 2026-11-25T04:45:52Z] ANALYSIS (once, after the last trajectory): label CONFIRMED; primary max|z| shipped 7.488 fix 2.145 ar 1.82; n {'shipped': 3000, 'fix': 3000, 'ar': 3000}

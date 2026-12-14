@@ -1,0 +1,16 @@
+config multi_hawkes: 4 shards, 80000 trajectories per arm
+shipped  t_lag      max|z|  68.95 at group (1, 1) bin 1; events 1280000; bin10 z by group -25.1 -7.4 -3.6 -3.2 -2.1; bin1 +69.0 +13.3 -3.4 -14.2 +18.1
+shipped  k_lag      max|z|   8.77 at group (3, 4) bin 8; events 1280000; bin10 z by group +2.9 +7.2 +8.1 +5.0 +1.8; bin1 -1.1 -4.4 -5.2 -1.7 -3.9
+shipped  t_trained  max|z| 151.33 at group (1, 1) bin 1; events 1280000; bin10 z by group -22.9 +37.4 +17.1 +16.6 +23.4; bin1 +151.3 -4.2 +3.1 -4.0 +26.0
+shipped  k_trained  max|z|  51.27 at group (1, 1) bin 8; events 1280000; bin10 z by group +50.8 -7.1 +13.7 +5.9 +6.0; bin1 -25.9 +8.5 -5.3 -1.8 +1.8
+fixn     t_lag      max|z|   3.18 at group (2, 2) bin 2; events 1280000; bin10 z by group +0.6 +0.2 +0.3 +0.2 -2.7; bin1 -1.2 +0.7 -1.6 -2.6 -3.0
+fixn     k_lag      max|z|   7.34 at group (3, 4) bin 9; events 1280000; bin10 z by group +1.7 +3.2 +6.4 +2.3 +0.2; bin1 -2.0 -2.4 -2.7 -1.1 -2.0
+fixn     t_trained  max|z|  53.36 at group (1, 1) bin 1; events 1280000; bin10 z by group +4.0 +41.6 +23.7 +21.8 +23.3; bin1 +53.4 -11.2 +4.0 +8.5 +6.6
+fixn     k_trained  max|z|  50.19 at group (1, 1) bin 10; events 1280000; bin10 z by group +50.2 -7.8 +10.5 +7.0 +3.5; bin1 -24.5 +10.2 -3.5 +0.7 +2.2
+ar       t_lag      max|z|   2.02 at group (5, 8) bin 2; events 1280000; bin10 z by group -0.7 +0.4 -1.4 -0.1 -0.4; bin1 +1.1 -0.9 +0.4 -0.8 +1.7
+ar       k_lag      max|z|   2.37 at group (5, 8) bin 2; events 1280000; bin10 z by group -0.4 +0.5 -1.3 +1.3 +1.1; bin1 -0.0 -0.2 +0.2 -1.3 -1.8
+ar       t_trained  max|z|  57.57 at group (1, 1) bin 1; events 1280000; bin10 z by group +2.4 +41.5 +21.8 +20.9 +26.0; bin1 +57.6 -12.1 +4.9 +8.4 +10.4
+ar       k_trained  max|z|  49.53 at group (1, 1) bin 8; events 1280000; bin10 z by group +46.9 -12.8 +5.0 +1.9 +6.1; bin1 -23.3 +10.5 -1.3 +1.8 +4.1
+shipped  type O-E   max|z|  19.99 at group (3, 4) mark 0; z by group (mark 1) +5.9 +13.7 +20.0 +8.4 +7.8
+fixn     type O-E   max|z|  16.58 at group (3, 4) mark 1; z by group (mark 1) +3.9 +10.5 +16.6 +7.6 +2.2
+ar       type O-E   max|z|   1.47 at group (9, 16) mark 0; z by group (mark 1) +0.4 +0.1 +0.0 -0.2 +1.5

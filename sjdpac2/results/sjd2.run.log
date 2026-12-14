@@ -1,0 +1,17 @@
+source sha256 aefde379e207fdfa89dcca96786ebc5ab24da214f1664ded1fb846f02d7b4441
+
+A as shipped: W=2 init=authors model-seed=0 N=200000 mean rounds 1.750 shim-rate 2.86e-06 off-alphabet 0.00e+00
+  S1 (x1,x2): TV(bucketed) = 0.0039   max|z| = 2.16
+  S2 (x3,x4): TV(bucketed) = 0.0032   max|z| = 2.01
+
+B distinct-init (isolates the recorded-proposal defect): W=2 init=distinct model-seed=0 N=200000 mean rounds 1.748 shim-rate 8.58e-06 off-alphabet 0.00e+00
+  S1 (x1,x2): TV(bucketed) = 0.0075   max|z| = 4.67
+  S2 (x3,x4): TV(bucketed) = 0.0035   max|z| = 2.02
+
+C control: plain chain (W=1), same glue and model: W=1 init=authors model-seed=0 N=200000 mean rounds 1.780 shim-rate 0.00e+00 off-alphabet 0.00e+00
+  S1 (x1,x2): TV(bucketed) = 0.0030   max|z| = 2.02
+  S2 (x3,x4): TV(bucketed) = 0.0036   max|z| = 2.61
+
+real	39m33.444s
+user	38m56.264s
+sys	0m14.778s

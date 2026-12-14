@@ -1,0 +1,7 @@
+torch 2.7.0+cpu
+case a2 N=200000 {'temperature': 0.6, 'top_p': 0.5, 'max_budget': 12, 'max_beam_len': 4, 'max_n_beams': 6, 'max_branch_width': 4}: first-token freq [0.0937, 0.46694, 0.14102, 0.27625, 0.00848, 0.01362] target [0.0923, 0.50189, 0.1424, 0.24087, 0.00858, 0.01396] TV 0.03677 max|z| 37.00 | two-token TV 0.03898 max|z| 170.03 | ctx anomalies 0 | 1130s
+  info: TV(code top-p target, standard nucleus target) first token = 0.49811
+
+real	18m53.454s
+user	18m41.865s
+sys	0m0.169s

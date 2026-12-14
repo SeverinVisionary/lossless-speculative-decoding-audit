@@ -1,0 +1,14 @@
+pinned 8f8e88bb77 {'transformers/generation/utils.py': '855a46248fe7', 'tree-hsd/sampled_tree.py': '407562079afb', 'EAGLE-3H/eagle/model/utils.py': '99552e535ccb', 'EAGLE-3H/eagle/model/ea_model.py': 'aed31de2bd08', 'EAGLE-3H/eagle/model/cnets.py': 'b0e2512db452'}
+case S1 {'fam': 'S', 'V': 6, 'k': 3, 'depth': 2, 'total': 22, 'spines': 0, 'extra': 0, 'temp': 1.0} N=200000 wall 3079s
+  first freq [0.21723, 0.14258, 0.09904, 0.08486, 0.23872, 0.21758] target [0.21927, 0.14197, 0.0986, 0.08483, 0.2376, 0.21774] TV 0.00220 max|z| 2.20
+  pair TV 0.00413 max|z| vs target 2.78 (cell 13; off-support count 0)
+case S2 {'fam': 'S', 'V': 6, 'k': 2, 'depth': 2, 'total': 11, 'spines': 1, 'extra': 1, 'temp': 1.0} N=200000 wall 2199s
+  first freq [0.2198, 0.14089, 0.09904, 0.08551, 0.23794, 0.21682] target [0.21927, 0.14197, 0.0986, 0.08483, 0.2376, 0.21774] TV 0.00199 max|z| 1.39
+  pair TV 0.00498 max|z| vs target 2.83 (cell 11; off-support count 0)
+case S1P {'fam': 'S', 'V': 6, 'k': 3, 'depth': 2, 'total': 22, 'spines': 0, 'extra': 0, 'temp': 1.0, 'planted_s': True} N=200000 wall 3178s
+  first freq [0.21808, 0.14229, 0.09887, 0.085, 0.23742, 0.21834] target [0.21927, 0.14197, 0.0986, 0.08483, 0.2376, 0.21774] TV 0.00137 max|z| 1.28
+  pair TV 0.04350 max|z| vs target 36.29 (cell 9; off-support count 0)
+
+real	141m0.565s
+user	139m18.099s
+sys	0m15.435s

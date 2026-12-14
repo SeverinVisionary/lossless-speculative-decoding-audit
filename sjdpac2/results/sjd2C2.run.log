@@ -1,0 +1,9 @@
+source sha256 aefde379e207fdfa89dcca96786ebc5ab24da214f1664ded1fb846f02d7b4441
+
+C control: plain chain (W=1), same glue and model: W=1 init=authors model-seed=0 N=1000000 mean rounds 1.778 shim-rate 0.00e+00 off-alphabet 0.00e+00
+  S1 (x1,x2): TV(bucketed) = 0.0013   max|z| = 1.57
+  S2 (x3,x4): TV(bucketed) = 0.0016   max|z| = 2.89
+
+real	88m52.710s
+user	88m0.830s
+sys	0m12.758s

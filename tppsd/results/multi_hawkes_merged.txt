@@ -1,0 +1,13 @@
+config multi_hawkes: 4 shards, 20000 trajectories per arm
+shipped  t_lag      max|z|  35.61 at group (1, 1) bin 1; events 320000; bin10 z by group -12.5 -3.3 -2.9 -2.7 -0.7; bin1 +35.6 +7.6 -2.4 -4.6 +9.8
+shipped  k_lag      max|z|   5.26 at group (2, 2) bin 8; events 320000; bin10 z by group +2.3 +1.3 +4.3 +0.2 +1.0; bin1 -0.2 -2.5 -1.8 +0.5 -2.7
+shipped  t_trained  max|z|  75.12 at group (1, 1) bin 1; events 320000; bin10 z by group -11.2 +19.7 +7.6 +8.3 +11.9; bin1 +75.1 -1.4 +0.6 +0.1 +14.3
+shipped  k_trained  max|z|  26.68 at group (1, 1) bin 9; events 320000; bin10 z by group +24.8 -4.2 +2.8 +3.9 +3.1; bin1 -12.9 +6.7 +1.4 -0.0 -0.3
+fixn     t_lag      max|z|   2.48 at group (3, 4) bin 1; events 320000; bin10 z by group -1.3 +1.3 +1.2 -1.1 -1.3; bin1 -0.8 +0.3 -2.5 -1.2 -0.9
+fixn     k_lag      max|z|   6.53 at group (3, 4) bin 10; events 320000; bin10 z by group -1.6 +2.1 +6.5 +0.8 +0.4; bin1 +2.7 -0.8 -3.5 -2.1 -0.6
+fixn     t_trained  max|z|  26.40 at group (1, 1) bin 1; events 320000; bin10 z by group +0.5 +19.7 +13.2 +9.7 +11.3; bin1 +26.4 -5.5 +0.5 +4.2 +3.2
+fixn     k_trained  max|z|  26.02 at group (1, 1) bin 8; events 320000; bin10 z by group +23.9 -5.9 +5.6 +2.5 +4.9; bin1 -13.7 +4.0 -2.9 -1.3 +3.8
+ar       t_lag      max|z|   2.00 at group (9, 16) bin 5; events 320000; bin10 z by group -0.4 -1.3 -0.9 +2.0 -1.4; bin1 +0.0 -0.1 -1.4 -1.3 +0.8
+ar       k_lag      max|z|   3.54 at group (1, 1) bin 9; events 320000; bin10 z by group +1.2 +1.6 -0.3 -0.5 -0.3; bin1 +0.1 -0.9 +3.3 -1.0 +1.0
+ar       t_trained  max|z|  27.95 at group (1, 1) bin 1; events 320000; bin10 z by group +1.6 +19.0 +10.8 +12.1 +12.6; bin1 +28.0 -5.5 +2.5 +2.5 +4.8
+ar       k_trained  max|z|  26.66 at group (1, 1) bin 9; events 320000; bin10 z by group +22.2 -8.1 +2.9 +1.4 +3.9; bin1 -13.7 +6.9 -0.5 +1.6 -0.2

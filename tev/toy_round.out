@@ -1,0 +1,7 @@
+fixed case: q_1 = ['1/8', '1/2', '5/16', '1/16']  q_2 = ['1/18', '1/6', '4/9', '1/3']
+  budget=1: tokens=[1] parents=[0]  TV to target stated 0.000000 (exact 0)  code 0.000000 (exact 0)  foil 0.000000 (exact 0)  control 0.000000 (exact 0)
+  budget=2: tokens=[1, 2] parents=[0, 0]  TV to target stated 0.000000 (exact 0)  code 0.000000 (exact 0)  foil 0.187500  control 0.000000 (exact 0)
+  budget=3: tokens=[1, 2, 2] parents=[0, 0, 1]  TV to target stated 0.000000 (exact 0)  code 0.000000 (exact 0)  foil 0.187500  control 0.000000 (exact 0)
+  budget=5: tokens=[1, 2, 2, 3, 2] parents=[0, 0, 1, 1, 2]  TV to target stated 0.000000 (exact 0)  code 0.000000 (exact 0)  foil 0.187500  control 0.000000 (exact 0)
+  budget=8: tokens=[1, 2, 2, 3, 2, 0, 3, 1] parents=[0, 0, 1, 1, 2, 0, 2, 1]  TV to target stated 0.000000 (exact 0)  code 0.000000 (exact 0)  foil 0.264429  control 0.000000 (exact 0)
+200 random cases (V in {3,4,5}, budget 1..10, target zeros allowed): max TV stated 0.000000 (nonzero in 0)  code 0.000000 (nonzero in 0)  foil 0.293554 (nonzero in 181)  control 0.000000 (nonzero in 0)

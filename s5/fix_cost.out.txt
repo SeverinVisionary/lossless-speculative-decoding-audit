@@ -1,0 +1,12 @@
+V=4, 200 instances
+  PathSpec K=2 D=2: TV median 0.0652 p90 0.1095 max 0.1446 | accepted gain of the published rule median +0.2416 p90 +0.3035 tokens (+16.2% median, +21.5% p90)
+  SCD recycled position: TV median 0.0952 p90 0.1411 max 0.1782 | accepted gain of the published rule median +0.0202 p90 +0.0757 tokens (+3.2% median, +14.0% p90)
+  PEARL gamma=2 window: TV median 0.0188 p90 0.0395 max 0.0620 | accepted gain of the published rule median +0.0188 p90 +0.0395 tokens (+1.4% median, +3.0% p90)
+V=5, 200 instances
+  PathSpec K=2 D=2: TV median 0.0680 p90 0.1127 max 0.1376 | accepted gain of the published rule median +0.2497 p90 +0.3039 tokens (+16.9% median, +21.8% p90)
+  SCD recycled position: TV median 0.0978 p90 0.1361 max 0.1738 | accepted gain of the published rule median +0.0202 p90 +0.0588 tokens (+3.8% median, +11.9% p90)
+  PEARL gamma=2 window: TV median 0.0198 p90 0.0393 max 0.0720 | accepted gain of the published rule median +0.0198 p90 +0.0393 tokens (+1.4% median, +3.0% p90)
+V=6, 200 instances
+  PathSpec K=2 D=2: TV median 0.0749 p90 0.1047 max 0.1323 | accepted gain of the published rule median +0.2511 p90 +0.2998 tokens (+17.1% median, +21.3% p90)
+  SCD recycled position: TV median 0.0995 p90 0.1319 max 0.1697 | accepted gain of the published rule median +0.0241 p90 +0.0567 tokens (+4.7% median, +11.7% p90)
+  PEARL gamma=2 window: TV median 0.0186 p90 0.0387 max 0.0518 | accepted gain of the published rule median +0.0186 p90 +0.0387 tokens (+1.4% median, +3.0% p90)

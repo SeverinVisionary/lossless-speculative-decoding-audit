@@ -1,0 +1,1 @@
+pearl    traj 3000 pairs 4583 reused-seed 4583 identical-U 4583 | PRIMARY max|cell z| 56.36 | below-diag z +10.88 | acc(t+1) 0.7966 vs exact 0.7148, O-E z +18.41 | check failures 0

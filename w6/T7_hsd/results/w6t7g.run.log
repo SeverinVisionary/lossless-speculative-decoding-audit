@@ -1,0 +1,17 @@
+pinned 8f8e88bb77 {'transformers/generation/utils.py': '855a46248fe7', 'tree-hsd/sampled_tree.py': '407562079afb', 'EAGLE-3H/eagle/model/utils.py': '99552e535ccb', 'EAGLE-3H/eagle/model/ea_model.py': 'aed31de2bd08', 'EAGLE-3H/eagle/model/cnets.py': 'b0e2512db452'}
+case G1 {'fam': 'G', 'V': 5, 'K': 1, 'gamma': 3, 'fast': False} N=200000 wall 380s
+  first freq [0.14078, 0.39016, 0.18368, 0.25126, 0.03412] target [0.14128, 0.39026, 0.18327, 0.25122, 0.03397] TV 0.00060 max|z| 0.65
+  pair TV 0.00350 max|z| vs target 2.64 (cell 14; off-support count 0)
+case G2 {'fam': 'G', 'V': 5, 'K': 3, 'gamma': 2, 'fast': False} N=200000 wall 660s
+  first freq [0.14143, 0.39086, 0.18302, 0.25108, 0.03361] target [0.14128, 0.39026, 0.18327, 0.25122, 0.03397] TV 0.00075 max|z| 0.88
+  pair TV 0.00245 max|z| vs target 1.68 (cell 17; off-support count 0)
+case G1F {'fam': 'G', 'V': 5, 'K': 1, 'gamma': 3, 'fast': True} N=200000 wall 362s
+  first freq [0.14078, 0.39016, 0.18368, 0.25126, 0.03412] target [0.14128, 0.39026, 0.18327, 0.25122, 0.03397] TV 0.00060 max|z| 0.65
+  pair TV 0.01482 max|z| vs target 10.94 (cell 3; off-support count 0)
+case G2F {'fam': 'G', 'V': 5, 'K': 3, 'gamma': 2, 'fast': True} N=200000 wall 646s
+  first freq [0.14229, 0.38964, 0.18277, 0.25088, 0.03442] target [0.14128, 0.39026, 0.18327, 0.25122, 0.03397] TV 0.00145 max|z| 1.29
+  pair TV 0.05067 max|z| vs target 31.75 (cell 3; off-support count 0)
+
+real	34m12.569s
+user	33m43.118s
+sys	0m4.720s

@@ -1,0 +1,32 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+code/checkpoint/attnhp/LogNormMixTransformer_hawkes_2.5_1.0_2.0_100.0_1_heads_1_layers.pth: OK
+code/checkpoint/attnhp/LogNormMixTransformer_hawkes_2.5_1.0_2.0_100.0_8_heads_20_layers.pth: OK
+code/checkpoint/sahp/LogNormMixTransformer_multi_hawkes_(0.5, 0.5)_([1, 0.5], [0.1, 1])_([2, 2], [2, 2])_100_4_heads_6_layers.pth: OK
+code/checkpoint/sahp/LogNormMixTransformer_multi_hawkes_(0.5, 0.5)_([1, 0.5], [0.1, 1])_([2, 2], [2, 2])_100_8_heads_20_layers.pth: OK
+code/dpp/__init__.py: OK
+code/dpp/data/__init__.py: OK
+code/dpp/data/batch.py: OK
+code/dpp/data/dataset.py: OK
+code/dpp/data/sequence.py: OK
+code/dpp/distributions/__init__.py: OK
+code/dpp/distributions/mixture_same_family.py: OK
+code/dpp/distributions/normal.py: OK
+code/dpp/distributions/transformed_distribution.py: OK
+code/dpp/models/ATTNHP.py: OK
+code/dpp/models/Constants.py: OK
+code/dpp/models/SAHP.py: OK
+code/dpp/models/THP.py: OK
+code/dpp/models/__init__.py: OK
+code/dpp/models/log_norm_mix.py: OK
+code/dpp/models/torch_baselayer.py: OK
+code/dpp/models/torch_sahp.py: OK
+code/dpp/models/transformer_tpp.py: OK
+code/dpp/utils.py: OK
+code/scripts/sd_config_multi_hawkes.yaml: OK
+code/scripts/sd_config_myhawkes.yaml: OK
+code/sd_sampling_exp.py: OK
+code/utils.py: OK
+data/synth/hawkes_2.5_1.0_2.0_100.0.pkl: OK
+data/synth/multi_hawkes_(0.5, 0.5)_([1, 0.5], [0.1, 1])_([2, 2], [2, 2])_100.pkl: OK
+src /tmp/tppsd_src/src

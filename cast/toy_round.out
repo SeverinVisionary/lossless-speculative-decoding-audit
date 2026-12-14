@@ -1,0 +1,12 @@
+fixed case: q_1 = ['1/4', '1/6', '5/12', '1/6']  q_2 = ['8/31', '8/31', '8/31', '7/31']
+  K=2 N= 2 tree=[(2, 1, -1), (0, 1, -1)]
+     TV to target: stated 0.000000 (exact 0)  code 0.000000 (exact 0)  foil 0.320000  control 0.000000 (exact 0)
+  K=2 N= 4 tree=[(2, 1, -1), (0, 1, -1), (0, 2, 0), (1, 2, 0)]
+     TV to target: stated 0.000000 (exact 0)  code 0.000000 (exact 0)  foil 0.418765  control 0.000000 (exact 0)
+  K=3 N= 3 tree=[(2, 1, -1), (0, 1, -1), (1, 1, -1)]
+     TV to target: stated 0.000000 (exact 0)  code 0.000000 (exact 0)  foil 0.466667  control 0.000000 (exact 0)
+  K=3 N= 6 tree=[(2, 1, -1), (0, 1, -1), (1, 1, -1), (0, 2, 0), (1, 2, 0), (2, 2, 0)]
+     TV to target: stated 0.000000 (exact 0)  code 0.000000 (exact 0)  foil 0.723457  control 0.000000 (exact 0)
+  K=3 N=12 tree=[(2, 1, -1), (0, 1, -1), (1, 1, -1), (0, 2, 0), (1, 2, 0), (2, 2, 0), (0, 2, 1), (1, 2, 1), (2, 2, 1), (0, 2, 2), (1, 2, 2), (2, 2, 2)]
+     TV to target: stated 0.000000 (exact 0)  code 0.000000 (exact 0)  foil 0.723457  control 0.000000 (exact 0)
+200 random cases (V in {3,4}, K in {2,3}, N in 1..K+K^2): max TV stated 0.000000 (nonzero in 0)  code 0.000000 (nonzero in 0)  foil 0.785714 (nonzero in 166)  control 0.000000 (nonzero in 0)

@@ -1,0 +1,6 @@
+models HuggingFaceTB/SmolLM2-135M -> HuggingFaceTB/SmolLM2-360M  V=49152  prompt lengths [10, 18, 9, 11, 10, 11, 19, 22, 9, 9, 11, 15, 12, 10, 13, 11]
+pearl shard 1: 4862 trajectories in 10201 s -> w7/results/pearl_s1.json
+
+real	170m23.081s
+user	668m48.878s
+sys	3m5.671s

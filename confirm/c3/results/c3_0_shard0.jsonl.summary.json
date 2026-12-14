@@ -1,0 +1,44 @@
+{
+ "shipped": {
+  "events_per_traj": 281.1568,
+  "target_calls_per_traj": 40.72,
+  "events_per_target_call": 6.904636542239686,
+  "mean_of_ratio": 6.962093564767949,
+  "wall_s_mean": 2.7397167086055934,
+  "wall_s_se": 0.02841395681117289,
+  "speedup_vs_ar": 1.9687880461330245,
+  "target_call_ratio_vs_ar": 6.901257367387034,
+  "rounds": 50900,
+  "accepted_per_round": 6.600314341846758,
+  "emitted_per_round": 6.929194499017682,
+  "frac_rounds_n0": 0.3288801571709234,
+  "frac_rounds_full": 0.6492927308447937,
+  "n_max": 10
+ },
+ "fixn": {
+  "events_per_traj": 280.4376,
+  "target_calls_per_traj": 33.9488,
+  "events_per_target_call": 8.260604203977755,
+  "mean_of_ratio": 8.285206795935535,
+  "wall_s_mean": 2.2722869579151967,
+  "wall_s_se": 0.022154063505150964,
+  "speedup_vs_ar": 2.37378535616051,
+  "target_call_ratio_vs_ar": 8.277735884626262,
+  "rounds": 42436,
+  "accepted_per_round": 7.965453859930248,
+  "emitted_per_round": 8.290060326138185,
+  "frac_rounds_n0": 0.03756244697898011,
+  "frac_rounds_full": 0.6498727495522669,
+  "n_max": 10
+ },
+ "ar": {
+  "events_per_traj": 280.0192,
+  "target_calls_per_traj": 281.0192,
+  "events_per_target_call": 0.9964415242801915,
+  "mean_of_ratio": 0.9963536161851716,
+  "wall_s_mean": 5.393921505693607,
+  "wall_s_se": 0.06480049940508667,
+  "speedup_vs_ar": 1.0,
+  "target_call_ratio_vs_ar": 1.0
+ }
+}

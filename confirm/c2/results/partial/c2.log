@@ -1,0 +1,92 @@
+[c2 2026-11-24T20:40:16Z] GPU: 'NVIDIA L4, 23034 MiB'
+[c2 2026-11-24T20:40:16Z] $ /usr/bin/python3 -m pip install -q transformers==4.55.4 accelerate==1.9.0 hf_transfer
+[c2 2026-11-24T20:40:39Z] sha256 OK: 4 files @ 89021709
+[c2 2026-11-24T20:41:54Z] selftest (V=3 mocks, K=3, gamma=2, 3-token law): {'exact_same_shape': {'n': 6000, 'max_abs_z': 2.421, 'tv': 0.0298, 'sec': 47.8}, 'shipped': {'n': 3000, 'max_abs_z': 4.259, 'tv': 0.0922, 'sec': 27.4}}
+[c2 2026-11-24T20:43:39Z] reference first-token laws stored for 164 prompts
+[c2 2026-11-24T20:46:39Z] sweep 0 prompt 62 traj {'shipped': 63, 'exact_same_shape': 63, 'ar': 63} errors 0 elapsed 0.11 h
+[c2 2026-11-24T20:49:42Z] sweep 0 prompt 119 traj {'shipped': 120, 'exact_same_shape': 120, 'ar': 120} errors 0 elapsed 0.16 h
+[c2 2026-11-24T20:52:42Z] sweep 1 prompt 13 traj {'shipped': 178, 'exact_same_shape': 178, 'ar': 178} errors 0 elapsed 0.21 h
+[c2 2026-11-24T20:55:43Z] sweep 1 prompt 75 traj {'shipped': 240, 'exact_same_shape': 240, 'ar': 240} errors 0 elapsed 0.26 h
+[c2 2026-11-24T20:58:40Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-24T20:58:46Z] sweep 1 prompt 132 traj {'shipped': 297, 'exact_same_shape': 297, 'ar': 297} errors 0 elapsed 0.31 h
+[c2 2026-11-24T21:01:49Z] sweep 2 prompt 29 traj {'shipped': 358, 'exact_same_shape': 358, 'ar': 358} errors 0 elapsed 0.36 h
+[c2 2026-11-24T21:04:49Z] sweep 2 prompt 90 traj {'shipped': 419, 'exact_same_shape': 419, 'ar': 419} errors 0 elapsed 0.41 h
+[c2 2026-11-24T21:07:51Z] sweep 2 prompt 147 traj {'shipped': 476, 'exact_same_shape': 476, 'ar': 476} errors 0 elapsed 0.46 h
+[c2 2026-11-24T21:10:52Z] sweep 3 prompt 46 traj {'shipped': 539, 'exact_same_shape': 539, 'ar': 539} errors 0 elapsed 0.51 h
+[c2 2026-11-24T21:13:40Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-24T21:13:53Z] sweep 3 prompt 105 traj {'shipped': 598, 'exact_same_shape': 598, 'ar': 598} errors 0 elapsed 0.56 h
+[c2 2026-11-24T21:16:56Z] sweep 3 prompt 163 traj {'shipped': 656, 'exact_same_shape': 656, 'ar': 656} errors 0 elapsed 0.61 h
+[c2 2026-11-24T21:19:56Z] sweep 4 prompt 61 traj {'shipped': 718, 'exact_same_shape': 718, 'ar': 718} errors 0 elapsed 0.66 h
+[c2 2026-11-24T21:22:58Z] sweep 4 prompt 119 traj {'shipped': 776, 'exact_same_shape': 776, 'ar': 776} errors 0 elapsed 0.71 h
+[c2 2026-11-24T21:26:00Z] sweep 5 prompt 12 traj {'shipped': 833, 'exact_same_shape': 833, 'ar': 833} errors 0 elapsed 0.76 h
+[c2 2026-11-24T21:28:41Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-24T21:29:02Z] sweep 5 prompt 76 traj {'shipped': 897, 'exact_same_shape': 897, 'ar': 897} errors 0 elapsed 0.81 h
+[c2 2026-11-24T21:32:04Z] sweep 5 prompt 132 traj {'shipped': 953, 'exact_same_shape': 953, 'ar': 953} errors 0 elapsed 0.86 h
+[c2 2026-11-24T21:35:06Z] sweep 6 prompt 29 traj {'shipped': 1014, 'exact_same_shape': 1014, 'ar': 1014} errors 0 elapsed 0.91 h
+[c2 2026-11-24T21:38:08Z] sweep 6 prompt 89 traj {'shipped': 1074, 'exact_same_shape': 1074, 'ar': 1074} errors 0 elapsed 0.96 h
+[c2 2026-11-24T21:41:10Z] sweep 6 prompt 145 traj {'shipped': 1130, 'exact_same_shape': 1130, 'ar': 1130} errors 0 elapsed 1.02 h
+[c2 2026-11-24T21:43:42Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-24T21:44:11Z] sweep 7 prompt 42 traj {'shipped': 1191, 'exact_same_shape': 1191, 'ar': 1191} errors 0 elapsed 1.07 h
+[c2 2026-11-24T21:47:11Z] sweep 7 prompt 101 traj {'shipped': 1250, 'exact_same_shape': 1250, 'ar': 1250} errors 0 elapsed 1.12 h
+[c2 2026-11-24T21:50:11Z] sweep 7 prompt 156 traj {'shipped': 1305, 'exact_same_shape': 1305, 'ar': 1305} errors 0 elapsed 1.17 h
+[c2 2026-11-24T21:53:13Z] sweep 8 prompt 55 traj {'shipped': 1368, 'exact_same_shape': 1368, 'ar': 1368} errors 0 elapsed 1.22 h
+[c2 2026-11-24T21:56:15Z] sweep 8 prompt 114 traj {'shipped': 1427, 'exact_same_shape': 1427, 'ar': 1427} errors 0 elapsed 1.27 h
+[c2 2026-11-24T21:58:45Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-24T21:59:17Z] sweep 9 prompt 8 traj {'shipped': 1485, 'exact_same_shape': 1485, 'ar': 1485} errors 0 elapsed 1.32 h
+[c2 2026-11-24T22:02:18Z] sweep 9 prompt 71 traj {'shipped': 1548, 'exact_same_shape': 1548, 'ar': 1548} errors 0 elapsed 1.37 h
+[c2 2026-11-24T22:05:20Z] sweep 9 prompt 129 traj {'shipped': 1606, 'exact_same_shape': 1606, 'ar': 1606} errors 0 elapsed 1.42 h
+[c2 2026-11-24T22:08:21Z] sweep 10 prompt 26 traj {'shipped': 1667, 'exact_same_shape': 1667, 'ar': 1667} errors 0 elapsed 1.47 h
+[c2 2026-11-24T22:11:21Z] sweep 10 prompt 87 traj {'shipped': 1728, 'exact_same_shape': 1728, 'ar': 1728} errors 0 elapsed 1.52 h
+[c2 2026-11-24T22:13:46Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-24T22:14:24Z] sweep 10 prompt 145 traj {'shipped': 1786, 'exact_same_shape': 1786, 'ar': 1786} errors 0 elapsed 1.57 h
+[c2 2026-11-24T22:17:25Z] sweep 11 prompt 42 traj {'shipped': 1847, 'exact_same_shape': 1847, 'ar': 1847} errors 0 elapsed 1.62 h
+[c2 2026-11-24T22:20:27Z] sweep 11 prompt 102 traj {'shipped': 1907, 'exact_same_shape': 1907, 'ar': 1907} errors 0 elapsed 1.67 h
+[c2 2026-11-24T22:23:29Z] sweep 11 prompt 159 traj {'shipped': 1964, 'exact_same_shape': 1964, 'ar': 1964} errors 0 elapsed 1.72 h
+[c2 2026-11-24T22:26:30Z] sweep 12 prompt 59 traj {'shipped': 2028, 'exact_same_shape': 2028, 'ar': 2028} errors 0 elapsed 1.77 h
+[c2 2026-11-24T22:28:48Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-24T22:29:32Z] sweep 12 prompt 115 traj {'shipped': 2084, 'exact_same_shape': 2084, 'ar': 2084} errors 0 elapsed 1.82 h
+[c2 2026-11-24T22:32:33Z] sweep 13 prompt 8 traj {'shipped': 2141, 'exact_same_shape': 2141, 'ar': 2141} errors 0 elapsed 1.87 h
+[c2 2026-11-24T22:35:35Z] sweep 13 prompt 70 traj {'shipped': 2203, 'exact_same_shape': 2203, 'ar': 2203} errors 0 elapsed 1.92 h
+[c2 2026-11-24T22:38:38Z] sweep 13 prompt 127 traj {'shipped': 2260, 'exact_same_shape': 2260, 'ar': 2260} errors 0 elapsed 1.97 h
+[c2 2026-11-24T22:41:41Z] sweep 14 prompt 23 traj {'shipped': 2320, 'exact_same_shape': 2320, 'ar': 2320} errors 0 elapsed 2.02 h
+[c2 2026-11-24T22:43:52Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-24T22:44:43Z] sweep 14 prompt 84 traj {'shipped': 2381, 'exact_same_shape': 2381, 'ar': 2381} errors 0 elapsed 2.07 h
+[c2 2026-11-24T22:47:43Z] sweep 14 prompt 141 traj {'shipped': 2438, 'exact_same_shape': 2438, 'ar': 2438} errors 0 elapsed 2.12 h
+[c2 2026-11-24T22:50:43Z] sweep 15 prompt 37 traj {'shipped': 2498, 'exact_same_shape': 2498, 'ar': 2498} errors 0 elapsed 2.17 h
+[c2 2026-11-24T22:53:45Z] sweep 15 prompt 98 traj {'shipped': 2559, 'exact_same_shape': 2559, 'ar': 2559} errors 0 elapsed 2.22 h
+[c2 2026-11-24T22:56:45Z] sweep 15 prompt 156 traj {'shipped': 2617, 'exact_same_shape': 2617, 'ar': 2617} errors 0 elapsed 2.27 h
+[c2 2026-11-24T22:58:54Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-24T22:59:45Z] sweep 16 prompt 52 traj {'shipped': 2677, 'exact_same_shape': 2677, 'ar': 2677} errors 0 elapsed 2.32 h
+[c2 2026-11-24T23:02:46Z] sweep 16 prompt 111 traj {'shipped': 2736, 'exact_same_shape': 2736, 'ar': 2736} errors 0 elapsed 2.38 h
+[c2 2026-11-24T23:05:47Z] sweep 17 prompt 5 traj {'shipped': 2794, 'exact_same_shape': 2794, 'ar': 2794} errors 0 elapsed 2.43 h
+[c2 2026-11-24T23:08:50Z] sweep 17 prompt 70 traj {'shipped': 2859, 'exact_same_shape': 2859, 'ar': 2859} errors 0 elapsed 2.48 h
+[c2 2026-11-24T23:11:52Z] sweep 17 prompt 127 traj {'shipped': 2916, 'exact_same_shape': 2916, 'ar': 2916} errors 0 elapsed 2.53 h
+[c2 2026-11-24T23:13:55Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-24T23:14:53Z] sweep 18 prompt 23 traj {'shipped': 2976, 'exact_same_shape': 2976, 'ar': 2976} errors 0 elapsed 2.58 h
+[c2 2026-11-24T23:17:56Z] sweep 18 prompt 84 traj {'shipped': 3037, 'exact_same_shape': 3037, 'ar': 3037} errors 0 elapsed 2.63 h
+[c2 2026-11-24T23:20:57Z] sweep 18 prompt 142 traj {'shipped': 3095, 'exact_same_shape': 3095, 'ar': 3095} errors 0 elapsed 2.68 h
+[c2 2026-11-24T23:23:59Z] sweep 19 prompt 39 traj {'shipped': 3156, 'exact_same_shape': 3156, 'ar': 3156} errors 0 elapsed 2.73 h
+[c2 2026-11-24T23:27:01Z] sweep 19 prompt 100 traj {'shipped': 3217, 'exact_same_shape': 3217, 'ar': 3217} errors 0 elapsed 2.78 h
+[c2 2026-11-24T23:28:58Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-24T23:30:02Z] sweep 19 prompt 158 traj {'shipped': 3275, 'exact_same_shape': 3275, 'ar': 3275} errors 0 elapsed 2.83 h
+[c2 2026-11-24T23:33:03Z] sweep 20 prompt 57 traj {'shipped': 3338, 'exact_same_shape': 3338, 'ar': 3338} errors 0 elapsed 2.88 h
+[c2 2026-11-24T23:36:04Z] sweep 20 prompt 115 traj {'shipped': 3396, 'exact_same_shape': 3396, 'ar': 3396} errors 0 elapsed 2.93 h
+[c2 2026-11-24T23:39:05Z] sweep 21 prompt 10 traj {'shipped': 3455, 'exact_same_shape': 3455, 'ar': 3455} errors 0 elapsed 2.98 h
+[c2 2026-11-24T23:42:06Z] sweep 21 prompt 72 traj {'shipped': 3517, 'exact_same_shape': 3517, 'ar': 3517} errors 0 elapsed 3.03 h
+[c2 2026-11-24T23:44:00Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-24T23:45:08Z] sweep 21 prompt 128 traj {'shipped': 3573, 'exact_same_shape': 3573, 'ar': 3573} errors 0 elapsed 3.08 h
+[c2 2026-11-24T23:48:08Z] sweep 22 prompt 24 traj {'shipped': 3633, 'exact_same_shape': 3633, 'ar': 3633} errors 0 elapsed 3.13 h
+[c2 2026-11-24T23:51:10Z] sweep 22 prompt 86 traj {'shipped': 3695, 'exact_same_shape': 3695, 'ar': 3695} errors 0 elapsed 3.18 h
+[c2 2026-11-24T23:54:11Z] sweep 22 prompt 144 traj {'shipped': 3753, 'exact_same_shape': 3753, 'ar': 3753} errors 0 elapsed 3.23 h
+[c2 2026-11-24T23:57:11Z] sweep 23 prompt 42 traj {'shipped': 3815, 'exact_same_shape': 3815, 'ar': 3815} errors 0 elapsed 3.28 h
+[c2 2026-11-24T23:59:02Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-25T00:00:13Z] sweep 23 prompt 100 traj {'shipped': 3873, 'exact_same_shape': 3873, 'ar': 3873} errors 0 elapsed 3.33 h
+[c2 2026-11-25T00:03:15Z] sweep 23 prompt 158 traj {'shipped': 3931, 'exact_same_shape': 3931, 'ar': 3931} errors 0 elapsed 3.38 h
+[c2 2026-11-25T00:06:17Z] sweep 24 prompt 57 traj {'shipped': 3994, 'exact_same_shape': 3994, 'ar': 3994} errors 0 elapsed 3.43 h
+[c2 2026-11-25T00:09:18Z] sweep 24 prompt 116 traj {'shipped': 4053, 'exact_same_shape': 4053, 'ar': 4053} errors 0 elapsed 3.48 h
+[c2 2026-11-25T00:12:19Z] sweep 25 prompt 9 traj {'shipped': 4110, 'exact_same_shape': 4110, 'ar': 4110} errors 0 elapsed 3.53 h
+[c2 2026-11-25T00:14:06Z] partial dump (periodic) -> <runtime>/q38a_c2/partial
+[c2 2026-11-25T00:15:22Z] sweep 25 prompt 72 traj {'shipped': 4173, 'exact_same_shape': 4173, 'ar': 4173} errors 0 elapsed 3.59 h
+[c2 2026-11-25T00:16:45Z] generation stopped: fixed_N_reached; trajectories {'shipped': 4200, 'exact_same_shape': 4200, 'ar': 4200}; errors 0
+[c2 2026-11-25T00:16:45Z] FINAL primary max|z| {'shipped': 140.513, 'exact_same_shape': 0.419, 'ar': 0.419}  secondary A5 max|z| {'shipped': 4.166, 'exact_same_shape': 1.782, 'ar': 2.623}  outcome: CONFIRMED
+[c2 2026-11-25T00:16:46Z] results tarball <runtime>/q38a_c2/c2_results.tar.gz sha256 aab69bb7a8ceeafa836577b6be297630f9d1ab6b056041c0b6b092f4004f92d0

@@ -1,0 +1,125 @@
+{
+ "extra": {
+  "stages": {
+   "install_s": 14,
+   "selftest_s": 1,
+   "load_s": 85
+  },
+  "gpu": "NVIDIA L4, 23034 MiB",
+  "versions": {
+   "python": "3.13.16",
+   "torch": "2.14.1+cu130",
+   "transformers": "4.55.0"
+  },
+  "selftest": {
+   "worked_example": {
+    "P": [
+     0.0,
+     0.39999999999999997
+    ],
+    "pi": [
+     0.0,
+     1.0
+    ],
+    "P_reject": 0.39999999999999997
+   },
+   "cases": [
+    {
+     "S": 6,
+     "rows": [
+      [
+       1,
+       3
+      ]
+     ],
+     "zero": false,
+     "P_reject": 0.14522311716799527,
+     "mc_reject": 0.145445,
+     "max_abs_z": 0.706,
+     "quad_diff": 3.469446951953614e-18,
+     "mc_hits_on_zero_cells": 0
+    },
+    {
+     "S": 7,
+     "rows": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "zero": true,
+     "P_reject": 0.5044200514591057,
+     "mc_reject": 0.5039,
+     "max_abs_z": 0.97,
+     "quad_diff": 5.551115123125783e-17,
+     "mc_hits_on_zero_cells": 0
+    },
+    {
+     "S": 5,
+     "rows": [
+      [
+       1,
+       8
+      ]
+     ],
+     "zero": true,
+     "P_reject": 0.81842890938145,
+     "mc_reject": 0.81728,
+     "max_abs_z": 0.633,
+     "quad_diff": 1.1102230246251565e-16,
+     "mc_hits_on_zero_cells": 0
+    },
+    {
+     "S": 8,
+     "rows": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "zero": false,
+     "P_reject": 0.2947043666853308,
+     "mc_reject": 0.293295,
+     "max_abs_z": 2.0,
+     "quad_diff": 2.7755575615628914e-17,
+     "mc_hits_on_zero_cells": 0
+    }
+   ],
+   "ok": true
+  },
+  "hf_auth": "token-file",
+  "gpu_mem_after_load_gb": 16.22,
+  "vocab_size": 151643,
+  "eos_token_id": 151645
+ },
+ "config": {
+  "n_per_arm": 3000,
+  "work_hours": 3.6,
+  "total_hours": 4.85,
+  "out": "<runtime>/q38a_c5g",
+  "work": "<runtime>/q38a_c5g_work",
+  "wait_min": 45.0,
+  "partial_min": 15.0,
+  "seed": 20261124,
+  "selftest_mc": 200000,
+  "progress_sec": 180.0,
+  "n_prompts": 200,
+  "pit_tokens": 16,
+  "top_cells": 50,
+  "min_cell_E": 5.0,
+  "gpu": "L4",
+  "smoke": false
+ }
+}

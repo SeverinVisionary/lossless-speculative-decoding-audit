@@ -1,0 +1,13 @@
+torch 2.15.0+cpu
+case a2 N=50000 {'temperature': 0.6, 'top_p': 0.5, 'max_budget': 12, 'max_beam_len': 4, 'max_n_beams': 6, 'max_branch_width': 4}: first-token freq [0.09506, 0.46422, 0.14282, 0.27642, 0.00816, 0.01332] target [0.0923, 0.50189, 0.1424, 0.24087, 0.00858, 0.01396] TV 0.03873 max|z| 18.59 | two-token TV 0.04310 max|z| 87.91 | ctx anomalies 0 | 250s
+  info: TV(code top-p target, standard nucleus target) first token = 0.49811
+case a1tree_T.6p.5 N=50000 {'temperature': 0.6, 'top_p': 0.5, 'max_budget': 8, 'max_beam_len': 3, 'max_n_beams': 4, 'max_branch_width': 3}: first-token freq [0.09202, 0.50204, 0.14036, 0.24404, 0.00754, 0.014] target [0.0923, 0.50189, 0.1424, 0.24087, 0.00858, 0.01396] TV 0.00336 max|z| 2.52 | two-token TV 0.00688 max|z| 2.56 | ctx anomalies 0 | 207s
+  info: TV(code top-p target, standard nucleus target) first token = 0.49811
+case a2tree_T1p1 N=50000 {'temperature': 1.0, 'top_p': 1.0, 'max_budget': 12, 'max_beam_len': 4, 'max_n_beams': 6, 'max_branch_width': 4}: first-token freq [0.24772, 0.2352, 0.17462, 0.2685, 0.03142, 0.04254] target [0.13514, 0.37328, 0.1753, 0.24029, 0.03249, 0.04351] TV 0.14079 max|z| 73.64 | two-token TV 0.14754 max|z| 179.30 | ctx anomalies 0 | 266s
+case a2tree_T.6p1 N=50000 {'temperature': 0.6, 'top_p': 1.0, 'max_budget': 12, 'max_beam_len': 4, 'max_n_beams': 6, 'max_branch_width': 4}: first-token freq [0.2905, 0.2826, 0.14282, 0.2626, 0.00816, 0.01332] target [0.0923, 0.50189, 0.1424, 0.24087, 0.00858, 0.01396] TV 0.22035 max|z| 153.12 | two-token TV 0.22353 max|z| 420.87 | ctx anomalies 0 | 245s
+case a2tree_T1p.5 N=50000 {'temperature': 1.0, 'top_p': 0.5, 'max_budget': 12, 'max_beam_len': 4, 'max_n_beams': 6, 'max_branch_width': 4}: first-token freq [0.21664, 0.0, 0.27878, 0.38568, 0.05034, 0.06856] target [0.21562, 0.0, 0.2797, 0.38341, 0.05184, 0.06943] TV 0.00329 max|z| 1.51 | two-token TV 0.00710 max|z| 2.24 | ctx anomalies 0 | 257s
+  info: TV(code top-p target, standard nucleus target) first token = 0.61659
+
+real	20m27.400s
+user	20m17.568s
+sys	0m0.157s

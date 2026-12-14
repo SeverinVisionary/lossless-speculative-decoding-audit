@@ -1,0 +1,5 @@
+case 1, L=2, correlated: TV(A,J)=0  TV(A_G,A)=0  TV(code C, paper target A)=7/50 (0.1400)  TV(code C, fresh-noise code rule B)=3/50 (0.0600)  TV(B,A)=0.2000
+case 2, L=2, independent 0.7/0.3: TV(A,J)=0  TV(A_G,A)=0  TV(code C, paper target A)=0 (0.0000)  TV(code C, fresh-noise code rule B)=147/1000 (0.1470)  TV(B,A)=0.1470
+case 3, L=3: TV(A,J)=0  TV(A_G,A)=0  TV(code C, paper target A)=1/12 (0.0833)  TV(code C, fresh-noise code rule B)=25/162 (0.1543)  TV(B,A)=0.2377
+200 random joints at L=2 + 30 at L=3 (seed 7): A and A_G exact (TV 0 vs J) in 230/230; speculation == own draft-free orbit in every cell checked (named cases + first 40); max TV(code C, A) L=2 0.1716, L=3 0.1582; max TV(code C, B) L=2 0.2411, L=3 0.3775
+python3 -I -u toy_coupled_noise.py  2.37s user 0.02s system 99% cpu 2.402 total

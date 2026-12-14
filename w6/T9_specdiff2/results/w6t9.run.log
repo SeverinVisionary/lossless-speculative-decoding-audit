@@ -1,0 +1,8 @@
+case A N=200000: first-token freq [0.15957, 0.59283, 0.18542, 0.06218] target [0.16039, 0.59312, 0.1843, 0.06219] TV 0.00113 max|z| 1.30 | two-token TV 0.00227 max|z| vs target 2.21 | cpu 87.4s
+case B N=200000: first-token freq [0.0, 0.07469, 0.38893, 0.53638, 0.0] target [0.0, 0.07489, 0.38969, 0.53542, 0.0] TV 0.00096 max|z| 0.86 | two-token TV 0.00136 max|z| vs target 0.88 | cpu 115.8s
+case C N=200000: first-token freq [0.0, 0.76392, 0.23608, 0.0] target [0.0, 0.76294, 0.23706, 0.0] TV 0.00098 max|z| 1.03 | two-token TV 0.00290 max|z| vs target 2.21 | cpu 108.5s
+case P (planted L1297) N=200000: first-token freq [0.2435, 0.58082, 0.08156, 0.09412] target [0.16039, 0.59312, 0.1843, 0.06219] TV 0.11504 max|z| 118.50 | two-token TV 0.20232 max|z| vs target 93.77 | cpu 80.8s
+
+real	6m37.358s
+user	6m33.901s
+sys	0m0.145s

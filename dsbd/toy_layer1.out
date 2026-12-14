@@ -1,0 +1,100 @@
+relayed width-2: p=['3/4', '1/4'] q=['1/2', '1/2'] W_S=2 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 3/16 ≈ 0.1875   TV(code, ar_code) = 0.4375   TV(ar_code, theorem) = 0.6250
+  first-beam marginal: code ['3/4', '1/4']  vs p ['3/4', '1/4']
+  P(a,a): code 7/16, theorem 9/16, ar_code 0
+relayed 3-item, W_L=1: p=['1/2', '1/3', '1/6'] q=['1/3', '1/3', '1/3'] W_S=3 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 0 ≈ 0.0000   TV(code, ar_code) = 0.0000   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['1/2', '1/3', '1/6']  vs p ['1/2', '1/3', '1/6']
+random 0: p=['1/9', '5/9', '1/3'] q=['4/9', '4/9', '1/9'] W_S=3 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 5573/12960 ≈ 0.4300   TV(code, ar_code) = 0.1910   TV(ar_code, theorem) = 0.4321
+  first-beam marginal: code ['1/9', '29/45', '11/45']  vs p ['1/9', '5/9', '1/3']
+random 1: p=['6/11', '2/11', '3/11'] q=['1/8', '1/2', '3/8'] W_S=2 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 27441/135520 ≈ 0.2025   TV(code, ar_code) = 0.2687   TV(ar_code, theorem) = 0.4050
+  first-beam marginal: code ['6/11', '2/11', '3/11']  vs p ['6/11', '2/11', '3/11']
+random 2: p=['1/6', '1/6', '1/3', '1/3'] q=['3/11', '3/11', '5/22', '5/22'] W_S=2 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 19837/134640 ≈ 0.1473   TV(code, ar_code) = 0.1402   TV(ar_code, theorem) = 0.2778
+  first-beam marginal: code ['1/6', '1/6', '1/3', '1/3']  vs p ['1/6', '1/6', '1/3', '1/3']
+random 3: p=['3/10', '1/2', '1/5'] q=['4/13', '4/13', '5/13'] W_S=3 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 7087/29250 ≈ 0.2423   TV(code, ar_code) = 0.1612   TV(ar_code, theorem) = 0.3800
+  first-beam marginal: code ['3/10', '1/2', '1/5']  vs p ['3/10', '1/2', '1/5']
+random 4: p=['5/17', '6/17', '6/17'] q=['4/13', '4/13', '5/13'] W_S=3 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 413983/1352520 ≈ 0.3061   TV(code, ar_code) = 0.0407   TV(ar_code, theorem) = 0.3356
+  first-beam marginal: code ['5/17', '6/17', '6/17']  vs p ['5/17', '6/17', '6/17']
+random 5: p=['3/11', '2/11', '6/11'] q=['1/3', '1/9', '5/9'] W_S=3 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 0 ≈ 0.0000   TV(code, ar_code) = 0.0000   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['3/11', '2/11', '6/11']  vs p ['3/11', '2/11', '6/11']
+random 6: p=['3/10', '3/10', '1/5', '1/5'] q=['3/16', '5/16', '3/8', '1/8'] W_S=2 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 1401227/8008000 ≈ 0.1750   TV(code, ar_code) = 0.1076   TV(ar_code, theorem) = 0.2600
+  first-beam marginal: code ['3/10', '3/10', '1/5', '1/5']  vs p ['3/10', '3/10', '1/5', '1/5']
+random 7: p=['1/10', '1/10', '2/5', '2/5'] q=['5/13', '2/13', '4/13', '2/13'] W_S=2 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 11553/78650 ≈ 0.1469   TV(code, ar_code) = 0.2310   TV(ar_code, theorem) = 0.3400
+  first-beam marginal: code ['1/10', '1/10', '56777/125840', '8779/25168']  vs p ['1/10', '1/10', '2/5', '2/5']
+random 8: p=['3/8', '1/16', '3/8', '3/16'] q=['1/13', '1/13', '6/13', '5/13'] W_S=2 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 0 ≈ 0.0000   TV(code, ar_code) = 0.0000   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['3/8', '1/16', '3/8', '3/16']  vs p ['3/8', '1/16', '3/8', '3/16']
+random 9: p=['1/5', '1/5', '3/5'] q=['4/9', '1/3', '2/9'] W_S=2 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 0 ≈ 0.0000   TV(code, ar_code) = 0.0000   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['1/5', '1/5', '3/5']  vs p ['1/5', '1/5', '3/5']
+random 10: p=['3/8', '1/2', '1/8'] q=['2/5', '2/5', '1/5'] W_S=2 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 0 ≈ 0.0000   TV(code, ar_code) = 0.0000   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['3/8', '1/2', '1/8']  vs p ['3/8', '1/2', '1/8']
+random 11: p=['1/3', '1/3', '1/3'] q=['6/13', '5/13', '2/13'] W_S=2 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 310/1287 ≈ 0.2409   TV(code, ar_code) = 0.1460   TV(ar_code, theorem) = 0.3333
+  first-beam marginal: code ['1/3', '1/3', '1/3']  vs p ['1/3', '1/3', '1/3']
+random 12: p=['5/17', '1/17', '6/17', '5/17'] q=['3/14', '3/14', '1/7', '3/7'] W_S=2 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 1000/38709 ≈ 0.0258   TV(code, ar_code) = 0.0258   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['12385/38709', '1/17', '12662/38709', '5/17']  vs p ['5/17', '1/17', '6/17', '5/17']
+random 13: p=['2/7', '3/14', '5/14', '1/7'] q=['3/14', '2/7', '3/7', '1/14'] W_S=2 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 55943929/252252000 ≈ 0.2218   TV(code, ar_code) = 0.0829   TV(ar_code, theorem) = 0.2755
+  first-beam marginal: code ['823/2800', '3/14', '5/14', '377/2800']  vs p ['2/7', '3/14', '5/14', '1/7']
+random 14: p=['4/15', '4/15', '1/15', '2/5'] q=['3/11', '4/11', '2/11', '2/11'] W_S=2 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 9005653/48024900 ≈ 0.1875   TV(code, ar_code) = 0.1474   TV(ar_code, theorem) = 0.3067
+  first-beam marginal: code ['4/15', '4/15', '1/15', '2/5']  vs p ['4/15', '4/15', '1/15', '2/5']
+random 15: p=['4/15', '2/5', '1/3'] q=['1/6', '1/2', '1/3'] W_S=3 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 137/450 ≈ 0.3044   TV(code, ar_code) = 0.0832   TV(ar_code, theorem) = 0.3422
+  first-beam marginal: code ['4/15', '2/5', '1/3']  vs p ['4/15', '2/5', '1/3']
+random 16: p=['2/13', '5/13', '2/13', '4/13'] q=['2/19', '6/19', '5/19', '6/19'] W_S=2 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 68718602243/313751992554 ≈ 0.2190   TV(code, ar_code) = 0.0810   TV(ar_code, theorem) = 0.2899
+  first-beam marginal: code ['56135/377377', '147068/377377', '2/13', '4/13']  vs p ['2/13', '5/13', '2/13', '4/13']
+random 17: p=['1/12', '1/2', '1/3', '1/12'] q=['2/7', '5/21', '2/7', '4/21'] W_S=2 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 379/23205 ≈ 0.0163   TV(code, ar_code) = 0.0163   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['1/12', '22447/46410', '8114/23205', '1/12']  vs p ['1/12', '1/2', '1/3', '1/12']
+random 18: p=['3/10', '1/5', '3/10', '1/5'] q=['1/14', '1/7', '3/7', '5/14'] W_S=2 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 463/19800 ≈ 0.0234   TV(code, ar_code) = 0.0234   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['5477/19800', '4423/19800', '3/10', '1/5']  vs p ['3/10', '1/5', '3/10', '1/5']
+random 19: p=['1/3', '1/3', '1/3'] q=['1/6', '1/3', '1/2'] W_S=2 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 0 ≈ 0.0000   TV(code, ar_code) = 0.0000   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['1/3', '1/3', '1/3']  vs p ['1/3', '1/3', '1/3']
+random 20: p=['2/11', '6/11', '3/11'] q=['3/11', '5/11', '3/11'] W_S=2 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 3335/11616 ≈ 0.2871   TV(code, ar_code) = 0.1254   TV(ar_code, theorem) = 0.4050
+  first-beam marginal: code ['2/11', '6/11', '3/11']  vs p ['2/11', '6/11', '3/11']
+random 21: p=['1/4', '1/6', '1/2', '1/12'] q=['1/3', '1/9', '5/18', '5/18'] W_S=3 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 3010349/14864850 ≈ 0.2025   TV(code, ar_code) = 0.1790   TV(ar_code, theorem) = 0.3472
+  first-beam marginal: code ['1/4', '4/21', '10/21', '1/12']  vs p ['1/4', '1/6', '1/2', '1/12']
+random 22: p=['1/5', '2/5', '2/5'] q=['1/3', '1/6', '1/2'] W_S=3 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 0 ≈ 0.0000   TV(code, ar_code) = 0.0000   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['1/5', '2/5', '2/5']  vs p ['1/5', '2/5', '2/5']
+random 23: p=['3/16', '3/8', '1/16', '3/8'] q=['2/7', '1/7', '2/7', '2/7'] W_S=3 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 1/28 ≈ 0.0357   TV(code, ar_code) = 0.0357   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['3/16', '19/56', '1/16', '23/56']  vs p ['3/16', '3/8', '1/16', '3/8']
+random 24: p=['1/3', '1/3', '1/6', '1/6'] q=['1/17', '5/17', '6/17', '5/17'] W_S=3 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 2083/107712 ≈ 0.0193   TV(code, ar_code) = 0.0193   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['33821/107712', '37987/107712', '1/6', '1/6']  vs p ['1/3', '1/3', '1/6', '1/6']
+random 25: p=['5/12', '1/12', '1/3', '1/6'] q=['1/5', '2/15', '4/15', '2/5'] W_S=2 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 382/9945 ≈ 0.0384   TV(code, ar_code) = 0.0384   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['15047/39780', '1/12', '3697/9945', '1/6']  vs p ['5/12', '1/12', '1/3', '1/6']
+random 26: p=['4/13', '4/13', '5/13'] q=['5/11', '5/11', '1/11'] W_S=2 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 17183/83655 ≈ 0.2054   TV(code, ar_code) = 0.2055   TV(ar_code, theorem) = 0.3373
+  first-beam marginal: code ['4/13', '4/13', '5/13']  vs p ['4/13', '4/13', '5/13']
+random 27: p=['1/2', '1/4', '1/4'] q=['5/13', '3/13', '5/13'] W_S=2 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 6011/24960 ≈ 0.2408   TV(code, ar_code) = 0.1446   TV(ar_code, theorem) = 0.3750
+  first-beam marginal: code ['203/416', '109/416', '1/4']  vs p ['1/2', '1/4', '1/4']
+random 28: p=['1/5', '3/5', '1/5'] q=['1/5', '1/5', '3/5'] W_S=3 W_L=1
+  TV(stated, theorem) = 0   TV(code, theorem) = 0 ≈ 0.0000   TV(code, ar_code) = 0.0000   TV(ar_code, theorem) = 0.0000
+  first-beam marginal: code ['1/5', '3/5', '1/5']  vs p ['1/5', '3/5', '1/5']
+random 29: p=['1/8', '3/4', '1/8'] q=['4/7', '2/7', '1/7'] W_S=3 W_L=2
+  TV(stated, theorem) = 0   TV(code, theorem) = 153/560 ≈ 0.2732   TV(code, ar_code) = 0.3671   TV(ar_code, theorem) = 0.5938
+  first-beam marginal: code ['1/8', '3/4', '1/8']  vs p ['1/8', '3/4', '1/8']
+
+max TV over 30 random cases: stated 0; code 0.4300
+W_L=1, 200 random cases: max TV code 2/9 ≈ 0.2222 at p=['1/3', '1/6', '1/2'] q=['2/9', '2/3', '1/9'] W_S=2; stated 0

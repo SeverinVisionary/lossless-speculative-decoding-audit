@@ -1,0 +1,1 @@
+control  traj 3750 pairs 19298 reused-seed 0 identical-U 0 | PRIMARY max|cell z| 1.91 | below-diag z -1.62 | acc(t+1) 0.7289 vs exact 0.7281, O-E z +0.39 | check failures 0

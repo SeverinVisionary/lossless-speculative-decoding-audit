@@ -1,0 +1,5 @@
+TLI stated: TV = 0  (T cap D by raw string identity)
+TLI code, id-ordered get_vocab (control): TV = 0
+TLI code over all 720 get_vocab iteration orders: TV 0 in 72, max 0.3733, mean 0.2205
+200 random (p, draft, iteration order): control TV 0 in all = True; code TV > 0 in 177, max 0.6050
+200 random cases: SLEM(stated, sampling) TV max 0; HF greedy UAG == AR greedy in all: True; SLRS(stated) TV max 0

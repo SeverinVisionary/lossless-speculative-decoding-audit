@@ -1,0 +1,44 @@
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "dsbd/s4/s4_dsbd.py", line 77, in <module>
+    import torch
+  File "/usr/local/lib/python3.11/dist-packages/torch/__init__.py", line 1382, in <module>
+    from .functional import *  # noqa: F403
+  File "/usr/local/lib/python3.11/dist-packages/torch/functional.py", line 7, in <module>
+    import torch.nn.functional as F
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/__init__.py", line 1, in <module>
+    from .modules import *  # noqa: F403
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/__init__.py", line 35, in <module>
+    from .transformer import TransformerEncoder, TransformerDecoder, \
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/transformer.py", line 20, in <module>
+    device: torch.device = torch.device(torch._C._get_default_device()),  # torch.device('cpu'),
+/usr/local/lib/python3.11/dist-packages/torch/nn/modules/transformer.py:20: UserWarning: Failed to initialize NumPy: _ARRAY_API not found (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:84.)
+  device: torch.device = torch.device(torch._C._get_default_device()),  # torch.device('cpu'),
+/usr/local/lib/python3.11/dist-packages/numpy/_core/fromnumeric.py:3824: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/local/lib/python3.11/dist-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+done mode=run start=0 wall 8400.1s stopped=True
+  dsbd        3903 runs  0.6811 CPU-s/run
+  dsbd_wr     3902 runs  0.6906 CPU-s/run
+  dsbd_wr2    3902 runs  0.6921 CPU-s/run
+  beam_ar      800 runs  0.3331 CPU-s/run
+  iid_T2      3902 runs  0.0001 CPU-s/run
+  iid_T1      3902 runs  0.0001 CPU-s/run
+  prompt 0: |supp T1| 8 |supp T2| 6 |p_code - T2|max 5.36e-07 |supp q| 7
+  prompt 1: |supp T1| 6 |supp T2| 4 |p_code - T2|max 8.34e-07 |supp q| 5
+  prompt 2: |supp T1| 7 |supp T2| 5 |p_code - T2|max 4.02e-07 |supp q| 7
+  prompt 3: |supp T1| 7 |supp T2| 6 |p_code - T2|max 5.36e-07 |supp q| 7
+  prompt 4: |supp T1| 7 |supp T2| 5 |p_code - T2|max 4.77e-07 |supp q| 7
+  prompt 5: |supp T1| 5 |supp T2| 3 |p_code - T2|max 8.34e-07 |supp q| 6
+  prompt 6: |supp T1| 7 |supp T2| 5 |p_code - T2|max 9.98e-07 |supp q| 6
+  prompt 7: |supp T1| 2 |supp T2| 2 |p_code - T2|max 4.17e-07 |supp q| 2
+shard 0 exit 0

@@ -1,0 +1,21 @@
+c4_control_2: trajectories [7500, 11250) in 4 groups, nproc 4
+==> confirm/c4/results/c4_control_2_g0.log <==
+DONE 937 in 4011s
+group 0 exit 0
+
+==> confirm/c4/results/c4_control_2_g1.log <==
+DONE 938 in 4010s
+group 1 exit 0
+
+==> confirm/c4/results/c4_control_2_g2.log <==
+DONE 937 in 4018s
+group 2 exit 0
+
+==> confirm/c4/results/c4_control_2_g3.log <==
+DONE 938 in 3988s
+group 3 exit 0
+control  traj 3750 pairs 19402 reused-seed 0 identical-U 0 | PRIMARY max|cell z| 2.57 | below-diag z -0.48 | acc(t+1) 0.7267 vs exact 0.7282, O-E z -0.70 | check failures 0
+
+real	67m35.854s
+user	263m23.796s
+sys	1m48.238s

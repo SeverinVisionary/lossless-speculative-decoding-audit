@@ -1,0 +1,4 @@
+case 1 (p0=(3/4,1/4), q0=(1/4,3/4)): TV(control)=0  TV(stated,l=1)=0.1250  TV(code fixed-u, l=1) over 16 u-vectors: min 0.0625 max 0.5000  TV(stated,l=1.65)=0.2469
+case 2 (p = q): TV(control)=0  TV(stated,l=1)=0.0000  TV(code fixed-u, l=1) over 16 u-vectors: min 0.0000 max 0.0000  TV(stated,l=1.65)=0.0000
+two epochs: TV(stated epoch 2, pi2)=0.0484  TV(control epoch 2)=0
+200 random cases (L,V in (2,2),(2,3),(3,2)): control TV 0 in all; max TV stated l=1 0.2115; max TV code fixed-u l=1 0.6017; max TV stated after two epochs 0.2327

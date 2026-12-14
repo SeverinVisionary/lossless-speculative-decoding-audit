@@ -1,0 +1,19 @@
+crosscheck case A: max |our shipped port - gbv_check.port_iter| = 4.163e-17
+crosscheck case B: max |our shipped port - gbv_check.port_iter| = 5.551e-17
+| R | H | M | A first-token TV | A two-token TV | B first-token TV | B two-token TV |
+|---|---|---|---|---|---|---|
+| . | . | . | 5.258e-02 | 7.150e-02 | 1.110e-16 | 6.289e-02 |
+| . | . | x | 5.258e-02 | 7.904e-02 | 1.110e-16 | 1.561e-16 |
+| . | x | . | 6.079e-02 | 6.440e-02 | 1.110e-16 | 6.289e-02 |
+| . | x | x | 6.079e-02 | 1.133e-01 | 1.110e-16 | 1.561e-16 |
+| x | . | . | 7.799e-02 | 8.901e-02 | 1.110e-16 | 6.289e-02 |
+| x | . | x | 7.799e-02 | 9.622e-02 | 1.110e-16 | 1.561e-16 |
+| x | x | . | 9.483e-02 | 9.483e-02 | 1.110e-16 | 6.289e-02 |
+| x | x | x | 9.483e-02 | 1.299e-01 | 1.110e-16 | 1.561e-16 |
+Lemma A.1 case A code H: max gap i=1: 8.304e-02, i=2: 2.061e-02
+Lemma A.1 case A with H: max gap i=1: 1.005e-01, i=2: 4.339e-02
+Lemma A.1 case B code H: max gap i=1: 1.110e-16, i=2: 6.245e-17, i=3: 5.551e-17
+Lemma A.1 case B with H: max gap i=1: 1.110e-16, i=2: 6.245e-17, i=3: 5.551e-17
+case A full-block closed form (early break, with H): max |port - closed form| = 2.082e-17
+shipped: A three-token TV 7.194e-02 (mass 1.000000000000000); B three-token TV 1.039e-01 (mass 1.000000000000000)
+paper rule R+H+M: A three-token TV 1.299e-01 (mass 1.000000000000000); B three-token TV 3.231e-16 (mass 1.000000000000000)

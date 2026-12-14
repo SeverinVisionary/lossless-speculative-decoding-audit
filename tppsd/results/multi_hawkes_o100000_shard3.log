@@ -1,0 +1,40 @@
+Target model loaded
+Draft model loaded
+config multi_hawkes: gamma 10, num_marks 2, encoder sahp, N 20000/arm, arms ['shipped', 'fixn', 'ar']
+[15:09:21] 1000/20000 (267s) | shipped t_lag=6.85 k_lag=2.24 t_trained=16.13 k_trained=6.54 | fixn t_lag=1.98 k_lag=2.46 t_trained=4.43 k_trained=5.90 | ar t_lag=1.90 k_lag=1.69 t_trained=6.43 k_trained=5.27
+[15:13:54] 2000/20000 (540s) | shipped t_lag=11.40 k_lag=2.24 t_trained=24.67 k_trained=8.65 | fixn t_lag=2.39 k_lag=2.32 t_trained=7.68 k_trained=8.80 | ar t_lag=2.21 k_lag=2.16 t_trained=9.76 k_trained=8.57
+[15:18:37] 3000/20000 (823s) | shipped t_lag=15.15 k_lag=2.71 t_trained=30.98 k_trained=9.49 | fixn t_lag=2.58 k_lag=3.14 t_trained=10.16 k_trained=10.22 | ar t_lag=2.74 k_lag=3.10 t_trained=11.02 k_trained=10.04
+[15:23:54] 4000/20000 (1140s) | shipped t_lag=16.60 k_lag=2.65 t_trained=35.52 k_trained=11.23 | fixn t_lag=2.57 k_lag=3.65 t_trained=12.49 k_trained=11.17 | ar t_lag=3.16 k_lag=2.85 t_trained=12.97 k_trained=12.44
+[15:28:21] 5000/20000 (1407s) | shipped t_lag=18.01 k_lag=2.97 t_trained=38.84 k_trained=12.73 | fixn t_lag=2.90 k_lag=4.10 t_trained=13.15 k_trained=12.16 | ar t_lag=2.23 k_lag=2.92 t_trained=14.57 k_trained=13.58
+[15:32:43] 6000/20000 (1669s) | shipped t_lag=19.49 k_lag=3.32 t_trained=42.65 k_trained=14.50 | fixn t_lag=2.22 k_lag=4.72 t_trained=14.33 k_trained=12.87 | ar t_lag=1.86 k_lag=2.80 t_trained=15.19 k_trained=14.50
+[15:37:21] 7000/20000 (1947s) | shipped t_lag=21.00 k_lag=3.10 t_trained=46.10 k_trained=15.62 | fixn t_lag=2.54 k_lag=4.65 t_trained=15.22 k_trained=14.10 | ar t_lag=1.99 k_lag=2.63 t_trained=16.93 k_trained=14.78
+[15:41:19] 8000/20000 (2185s) | shipped t_lag=23.07 k_lag=3.43 t_trained=49.34 k_trained=17.40 | fixn t_lag=2.66 k_lag=5.40 t_trained=16.77 k_trained=16.25 | ar t_lag=1.64 k_lag=2.83 t_trained=17.74 k_trained=15.32
+[15:45:24] 9000/20000 (2431s) | shipped t_lag=24.81 k_lag=3.50 t_trained=52.21 k_trained=18.52 | fixn t_lag=2.46 k_lag=4.89 t_trained=17.88 k_trained=17.15 | ar t_lag=1.84 k_lag=2.78 t_trained=18.55 k_trained=15.99
+[15:49:41] 10000/20000 (2687s) | shipped t_lag=25.80 k_lag=3.28 t_trained=54.90 k_trained=19.27 | fixn t_lag=3.30 k_lag=4.74 t_trained=19.20 k_trained=17.63 | ar t_lag=1.81 k_lag=2.73 t_trained=19.27 k_trained=16.83
+[15:54:33] 11000/20000 (2979s) | shipped t_lag=26.51 k_lag=3.64 t_trained=56.64 k_trained=19.64 | fixn t_lag=3.50 k_lag=4.83 t_trained=19.93 k_trained=18.34 | ar t_lag=1.98 k_lag=2.38 t_trained=20.40 k_trained=18.43
+[15:59:44] 12000/20000 (3290s) | shipped t_lag=27.02 k_lag=3.89 t_trained=58.82 k_trained=20.33 | fixn t_lag=3.29 k_lag=4.28 t_trained=20.97 k_trained=19.32 | ar t_lag=2.04 k_lag=2.65 t_trained=20.94 k_trained=19.11
+[16:04:11] 13000/20000 (3558s) | shipped t_lag=28.65 k_lag=4.30 t_trained=61.48 k_trained=21.20 | fixn t_lag=2.43 k_lag=4.40 t_trained=21.49 k_trained=20.38 | ar t_lag=2.59 k_lag=2.34 t_trained=21.90 k_trained=19.94
+[16:08:36] 14000/20000 (3822s) | shipped t_lag=29.72 k_lag=4.36 t_trained=63.98 k_trained=22.17 | fixn t_lag=2.38 k_lag=4.42 t_trained=22.23 k_trained=21.02 | ar t_lag=2.41 k_lag=2.48 t_trained=22.54 k_trained=20.26
+[16:12:54] 15000/20000 (4080s) | shipped t_lag=30.89 k_lag=4.41 t_trained=66.60 k_trained=23.00 | fixn t_lag=2.12 k_lag=4.62 t_trained=23.05 k_trained=21.72 | ar t_lag=2.46 k_lag=2.34 t_trained=23.54 k_trained=20.93
+[16:17:14] 16000/20000 (4340s) | shipped t_lag=31.62 k_lag=4.62 t_trained=68.94 k_trained=23.66 | fixn t_lag=1.95 k_lag=4.88 t_trained=24.01 k_trained=22.35 | ar t_lag=2.61 k_lag=2.11 t_trained=25.11 k_trained=21.48
+[16:21:41] 17000/20000 (4607s) | shipped t_lag=32.52 k_lag=5.01 t_trained=71.15 k_trained=24.42 | fixn t_lag=2.02 k_lag=4.97 t_trained=24.93 k_trained=23.03 | ar t_lag=2.60 k_lag=2.30 t_trained=25.57 k_trained=22.29
+[16:26:00] 18000/20000 (4866s) | shipped t_lag=33.67 k_lag=5.06 t_trained=73.32 k_trained=25.14 | fixn t_lag=2.21 k_lag=4.85 t_trained=25.67 k_trained=23.70 | ar t_lag=2.49 k_lag=2.14 t_trained=26.34 k_trained=23.06
+[16:30:47] 19000/20000 (5154s) | shipped t_lag=34.70 k_lag=5.08 t_trained=75.28 k_trained=25.61 | fixn t_lag=2.66 k_lag=5.04 t_trained=26.70 k_trained=24.69 | ar t_lag=2.67 k_lag=1.89 t_trained=27.33 k_trained=23.92
+[16:36:28] 20000/20000 (5495s) | shipped t_lag=35.83 k_lag=5.62 t_trained=77.43 k_trained=26.33 | fixn t_lag=2.30 k_lag=4.92 t_trained=27.04 k_trained=25.22 | ar t_lag=2.52 k_lag=1.98 t_trained=27.91 k_trained=24.16
+FINAL
+shipped  type O-E  max|z|  11.21  (groups x marks, no uniforms)
+fixn     type O-E  max|z|   8.46  (groups x marks, no uniforms)
+ar       type O-E  max|z|   2.12  (groups x marks, no uniforms)
+shipped  t_lag      max|z|  35.83  group (1, 1) bin 1 z +35.83
+shipped  k_lag      max|z|   5.62  group (3, 4) bin 9 z +5.62
+shipped  t_trained  max|z|  77.43  group (1, 1) bin 1 z +77.43
+shipped  k_trained  max|z|  26.33  group (1, 1) bin 8 z +26.33
+fixn     t_lag      max|z|   2.30  group (5, 8) bin 1 z -2.30
+fixn     k_lag      max|z|   4.92  group (3, 4) bin 8 z +4.92
+fixn     t_trained  max|z|  27.04  group (1, 1) bin 2 z +27.04
+fixn     k_trained  max|z|  25.22  group (1, 1) bin 10 z +25.22
+ar       t_lag      max|z|   2.52  group (9, 16) bin 3 z -2.52
+ar       k_lag      max|z|   1.98  group (5, 8) bin 8 z -1.98
+ar       t_trained  max|z|  27.91  group (1, 1) bin 1 z +27.91
+ar       k_trained  max|z|  24.16  group (1, 1) bin 10 z +24.16
+shard 3 exit 0
