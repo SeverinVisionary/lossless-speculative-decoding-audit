@@ -1,0 +1,28 @@
+starting imports: packed_dataset.py
+finished imports: packed_dataset.py
+06:26:50Z gpu Tesla T4 torch 2.14.1+cu130
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:104: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+You are not authenticated with the Hugging Face Hub in this notebook.
+If the error persists, please let us know by opening an issue on GitHub (https://github.com/huggingface/huggingface_hub/issues/new).
+  warnings.warn(
+config.json:   0%|          | 0.00/760 [00:00<?, ?B/s]
+spiece.model:   0%|          | 0.00/798k [00:00<?, ?B/s]
+tokenizer.json: 0.00B [00:00, ?B/s]
+config.json:   0%|          | 0.00/916 [00:00<?, ?B/s]
+model.safetensors:   0%|          | 0.00/467M [00:00<?, ?B/s]
+generation_config.json:   0%|          | 0.00/132 [00:00<?, ?B/s]
+README.md: 0.00B [00:00, ?B/s]
+06:32:28Z trial 10 rows 10821 crashes 0
+06:37:45Z trial 20 rows 21481 crashes 0
+06:42:55Z trial 30 rows 31979 crashes 0
+06:48:15Z trial 40 rows 42773 crashes 0
+06:53:39Z trial 50 rows 53721 crashes 0
+06:59:01Z trial 60 rows 64616 crashes 0
+07:04:19Z trial 70 rows 75334 crashes 0
+SUMMARY {"pins": {"repo": "gabeguo/any-order-speculative-decoding@4af4e00f7e99e09f268cbb0335d77a64c9b719dc", "model": "therealgabeguo/ASARM@71d296249a9baae2806dffb2a3aafeaa3acd8bc1"}, "settings": {"start_percentage": 0.05, "k": 5, "T": 1, "eps": 0, "r_atol": 0, "max_length": 512, "asserts": "stripped"}, "trials": 74, "crashes_seen": 0, "rows": 79645, "verified_rows_j_ge_1": 63680, "mask_mass_draft_q": {"0.5": 1.481853030446548e-10, "0.9": 1.5293926592537182e-09, "0.99": 5.146268177300214e-09, "0.999": 1.0074881074405426e-08, "1.0": 3.0648386326855074e-08}, "mask_mass_oracle_q": {"0.5": 2.6879427976519494e-11, "0.9": 4.249818901914999e-10, "0.99": 2.1987990674010995e-09, "0.999": 5.88654244202928e-09, "1.0": 1.9995152185967162e-08}, "frac_rows_mass_over_1e-2": 0.0, "frac_rows_mass_over_1e-3": 0.0, "tv_rows_j_ge_1_q": {"0.5": 2.2750923620028223e-11, "0.9": 2.570960892446916e-10, "0.99": 9.795361240951903e-10, "0.999": 2.0860351484028417e-09, "1.0": 4.5910099373892695e-09}, "tv_rows_j_ge_1_mean": 9.503991640803847e-11, "crash_prob_rows_j_ge_1_max": 0.0, "tv_rows_j0_max": 3.3306690738754696e-16, "rows_sha256": "ef367a61e5eae2ffb73039ee08c23d0ddf1f76a5e52990c4d9105e662dcae2b2", "minutes": 40.2}
+rc=0
+[colab] Downloaded '<runtime>/assd_rows.jsonl.gz' to 'results/assd_rows.jsonl.gz'
+[colab] Stopping session 'q38a-assd'...
+[colab] Session terminated.
+stopped

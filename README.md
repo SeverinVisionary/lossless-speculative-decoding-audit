@@ -27,7 +27,7 @@ Harnesses and confirmation records for an audit of speculative-decoding methods 
 |---|---|
 | `confirm/c1` … `confirm/c5` | Preregistered confirmation jobs: driver scripts, run logs, summaries, and per-trajectory records where they survive (C1, C2, C5). C3 keeps its sharded per-round records. C4 keeps per-shard analysis files, from which `confirm/c4/merge_shards.py` recomputes the merged result. `confirm/c5/c5_sjdpac.py` is a second C5 driver that was not launched. |
 | `w6` … `w11` | Earlier real-model and reference-implementation checks, with their result files (`w10` ships its driver only). |
-| `assd`, `cast`, `dgrs`, `dsbd`, `forespark`, `heterovocab`, `hvt`, `lsd`, `specctmc`, `specrl`, `spot`, `tev`, `tppsd`, `traversal`, `treespark`, `vspark` | Exact or small-scale toy computations of each method's stated rule, most with recorded output. Nine reproduce their output byte for byte and are checked by `reproduce.sh`. The others use unseeded sampling or run long. `dsbd/s4` and `tppsd` also hold real-checkpoint runs. |
+| `assd`, `cast`, `dgrs`, `dsbd`, `forespark`, `heterovocab`, `hvt`, `lsd`, `specctmc`, `specrl`, `spot`, `tev`, `tppsd`, `traversal`, `treespark`, `vspark` | Exact or small-scale toy computations of each method's stated rule, most with recorded output. Nine reproduce their output byte for byte and are checked by `reproduce.sh`. The others use unseeded sampling or run long. `assd/s4`, `dsbd/s4` and `tppsd` also hold real-checkpoint runs. `assd/s4` runs ASSD's released sampler on its released checkpoint and finds at most 3.1e-8 of the mass on the zeroed mask token, so the per-row TV stays at most 4.6e-9. The `rows_sha256` in its log is of the gzip file written on the runtime. The shipped file is re-compressed, so its decompressed rows match that run but its bytes differ. |
 | `pathspec`, `pearl`, `scd`, `sjdpac2`, `spectr_gbv` | Checks that run the authors' released code at a pinned commit. |
 | `mde`, `e3a`, `s5` | Minimum detectable effects, sample-size estimates, and fix-cost proxies. |
 
@@ -40,9 +40,9 @@ Script headers name the repository and commit they pin, and the models and datas
 - Internal planning notes. Script headers, logs and summary records cite them by file name (for example PLAN.md, CONFIRM_PLAN.md, or an amendment number). The paper's appendices describe the preregistration and every amendment. `q38a` in schema and path names is the project's job prefix.
 - Run-progress heartbeat files. The final summary.json of each job is the record.
 - Some files that run-status notes inside the drivers mention (local result archives, execution logs, notes).
+- Model weights. Every model is public and pinned by revision in the scripts.
 
 Scripts marked "AI-prepared" were written with AI assistance under the author's direction and checked by the author's tests.
-- Model weights. Every model is public and pinned by revision in the scripts.
 
 ## Not claimed
 
