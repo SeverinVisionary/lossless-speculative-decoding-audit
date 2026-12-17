@@ -1,0 +1,13 @@
+[c2d 2026-12-16T19:39:45Z] GPU: 'NVIDIA L4, 23034 MiB'
+[c2d 2026-12-16T19:39:45Z] $ /usr/bin/python3 -m pip install -q transformers==4.55.4 accelerate==1.9.0 hf_transfer
+[c2d 2026-12-16T19:40:09Z] sha256 OK: 4 files @ 89021709
+[c2d 2026-12-16T19:41:57Z] reference first-token laws stored for 164 prompts
+[c2d 2026-12-16T19:44:57Z] sweep 4 prompt 144 traj {'shipped': 167, 'full64': 167} errors 0 elapsed 0.09 h
+[c2d 2026-12-16T19:47:58Z] sweep 9 prompt 106 traj {'shipped': 333, 'full64': 333} errors 0 elapsed 0.14 h
+[c2d 2026-12-16T19:50:58Z] sweep 14 prompt 76 traj {'shipped': 499, 'full64': 499} errors 0 elapsed 0.19 h
+[c2d 2026-12-16T19:53:59Z] sweep 19 prompt 7 traj {'shipped': 666, 'full64': 666} errors 0 elapsed 0.24 h
+[c2d 2026-12-16T19:56:58Z] partial dump (periodic) -> <runtime>/q38a_c2d/partial
+[c2d 2026-12-16T19:57:00Z] sweep 23 prompt 146 traj {'shipped': 833, 'full64': 833} errors 0 elapsed 0.29 h
+[c2d 2026-12-16T20:00:01Z] sweep 28 prompt 124 traj {'shipped': 1000, 'full64': 1000} errors 0 elapsed 0.34 h
+[c2d 2026-12-16T20:00:55Z] generation stopped: fixed_N_reached; trajectories {'shipped': 1050, 'full64': 1050}; errors 0
+[c2d 2026-12-16T20:00:55Z] FINAL primary max|z| {'shipped': 134.072, 'full64': 89.483}  secondary A5 max|z| {'shipped': 3.498, 'full64': 3.806}  outcome: see README decision rule (off-top counts and exact Poisson tails computed offline)

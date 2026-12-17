@@ -1,0 +1,4 @@
+K=1 g=8 draft0 [0.9999, 5e-05, 5e-05]: rank2+3 0 of 2000; expected 0.09
+K=3 g=8 draft0 [0.9999, 5e-05, 5e-05]: rank2+3 0 of 2000; expected 0.09
+K=1 g=8 draft0 [0.99, 0.008, 0.002]: rank2+3 0 of 2000; expected 0.09
+K=3 g=8 draft0 [0.99, 0.008, 0.002]: rank2+3 0 of 2000; expected 0.09

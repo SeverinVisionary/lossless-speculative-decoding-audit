@@ -1,0 +1,70 @@
+# C3: TPP-SD speed under the shipped all-or-nothing acceptance (row 30; AI-prepared, built 2026-11-24, not run)
+
+Preregistration: `../../CONFIRM_PLAN.md`, job C3. The Common rules apply. The job is descriptive and has no gate.
+
+## Question
+
+The shipped `code/sd_sampling_exp.py` L322 takes the row index of a `[1, γ]` tensor, so each round keeps all γ drafts
+or none. Does this rule, at γ = 10, reach the paper's reported speedups? The run measures mean events per target call
+and the wall-time speedup over AR, for `shipped` and for `fixn` (the L322 repair from `../../tppsd/s4_tppsd.py`), on
+`multi_hawkes`.
+
+## Paper numbers (arXiv 2507.09252v3, read from the PDF)
+
+| Source | Encoder | Draft | T_AR (s) | T_SD (s) | S_AR/SD |
+|---|---|---|---|---|---|
+| Table 1, Multi-Hawkes, γ = 10 | THP | 1 head, 1 layer (§5.2) | 4.007 | 1.893 | 2.117 |
+| Table 1 | **SAHP** | 1 head, 1 layer | 2.490 | 1.647 | **1.277** |
+| Table 1 | AttNHP | 1 head, 1 layer | 12.403 | 2.770 | 4.467 |
+| Table 3, Multi-Hawkes | AttNHP | 1h1L / 2h4L / 4h6L | 12.403 | 2.650 / 3.003 / 5.176 | 4.680 / 4.130 / 2.676 (α 0.600 / 0.710 / 0.740) |
+
+S_AR/SD = T_AR / T_SD is wall time, mean of 3 seeds. The paper reports training on one RTX 4090. The shipped
+`sd_config_multi_hawkes.yaml` is **SAHP with a 4-head 6-layer draft** and an 8-head 20-layer target. The paper does
+not tabulate that pair: Table 1 states a 1-head 1-layer draft, and Table 3 varies the draft for AttNHP only. The
+closest paper number for the shipped configuration is therefore SAHP 1.277 (with a different draft).
+
+## How
+
+- `c3_tppsd_speed.py run REPO N OUT START` runs the authors' `sample()` and `standard_sample()` verbatim. The
+  settings are those of `benchmark_comparison` / `main()`: t_end 100 and max_events 1000 from the config, and
+  batch_size 1. A trajectory is therefore one full [t0, 100] window, the unit the paper times. Loading code and the
+  `fixn` patch are copied from `s4_tppsd.py`. The pin and the patched lines are asserted.
+- Instrumentation wraps instance attributes and leaves the authors' file unedited. `target.get_context` and
+  `draft.get_context` are counting wrappers. `sampler.sample_step` is wrapped to record each round's returned n
+  (accepted drafts) and the number of events emitted. Wall time is `perf_counter` around the whole call.
+- Per-trajectory JSONL records: seed, events, target_calls, draft_calls, rounds, n_per_round, emitted_per_round,
+  wall_s, the count of 50-attempt residual-cap warnings, and the authors' own metrics dict.
+- `summary` pools any set of shard files (`.jsonl` or `.jsonl.gz`). For each arm it reports events per target call
+  (ratio of sums and mean of ratios), target-call ratio vs AR, mean wall time ± se, speedup vs AR (ratio of mean
+  wall times), accepted per round, the fraction of rounds with n = 0 and with n = γ, and the paper line.
+- Arm order rotates with i. CPU, 1 thread per process.
+
+## Cloud jobs
+
+`launcher.sh` jobs `c3_tppsd_0` … `c3_tppsd_3` run `launcher.sh J 5000 4`. Each job covers 1,250 trajectory
+indices (× 3 arms) on 4 shards and fetches and checks the pinned files as `tppsd/launcher.sh` does. The four jobs
+together give the preregistered N = 5,000 per arm. For the final table, pool all 16 shard files:
+
+    python3 confirm/c3/c3_tppsd_speed.py summary confirm/c3/results/c3_*_shard*.jsonl.gz
+
+## Runtime estimate
+
+On this Mac, unloaded, one process ran about 17 s per index (all three arms; AR about 2.5× an SD arm). That gives
+313 indices per shard, about 5,300 s ≈ 1.5 h per job. The 4-shard local smoke ran 2–3× slower under host load. The
+inner timeout of 11,400 s keeps partial JSONL if a host is about 2× slower. A shortfall against N = 5,000 must be
+reported and the missing range rerun. Compute cost ≈ 0 CU (cloud CPU job [redacted: tool name]). Not run.
+
+## Smoke (local, 2026-11-24)
+
+The run used `/usr/local/bin/python3` with the pinned files fetched to scratch and all hashes passing. N = 2 ran to
+completion. A 4 × 5 run under a 175 s cap completed 7 indices. All three arms ran with no error, `fixn` reached the
+partial-acceptance branch, and `summary` worked on `.jsonl` and `.jsonl.gz`. The smoke numbers come from 7
+trajectories on a loaded host, so they are not results.
+
+## Caveats
+
+- Wall-time speedup on a 1-thread CPU is not the paper's GPU number. The target-call ratio and events per target
+  call do not depend on hardware and are the primary descriptive comparison. On a GPU, one call verifying γ events
+  costs about the same as one AR step. On a CPU it costs more.
+- Events are counted after the authors' t_end truncation. Their `events_per_iteration` counts the events emitted
+  before truncation.

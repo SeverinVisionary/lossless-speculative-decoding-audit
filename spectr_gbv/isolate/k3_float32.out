@@ -1,0 +1,6 @@
+torch.float32  draft [0.999998, 1e-06, 1e-06]: rank1 2000 rank2 0 rank3 0 of 2000; expected rank2 0.08
+torch.float32  draft [0.9999, 5e-05, 5e-05]: rank1 2000 rank2 0 rank3 0 of 2000; expected rank2 0.08
+torch.float32  draft [0.99, 0.008, 0.002]: rank1 2000 rank2 0 rank3 0 of 2000; expected rank2 0.08
+torch.float64  draft [0.999998, 1e-06, 1e-06]: rank1 2000 rank2 0 rank3 0 of 2000; expected rank2 0.08
+torch.float64  draft [0.9999, 5e-05, 5e-05]: rank1 2000 rank2 0 rank3 0 of 2000; expected rank2 0.08
+torch.float64  draft [0.99, 0.008, 0.002]: rank1 2000 rank2 0 rank3 0 of 2000; expected rank2 0.08

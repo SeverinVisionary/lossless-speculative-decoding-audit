@@ -1,0 +1,20 @@
+[c2c 2026-12-16T18:54:37Z] GPU: 'NVIDIA L4, 23034 MiB'
+[c2c 2026-12-16T18:54:37Z] $ /usr/bin/python3 -m pip install -q transformers==4.55.4 accelerate==1.9.0 hf_transfer
+[c2c 2026-12-16T18:55:01Z] sha256 OK: 4 files @ 89021709
+[c2c 2026-12-16T18:56:45Z] reference first-token laws stored for 164 prompts
+[c2c 2026-12-16T18:59:45Z] sweep 4 prompt 144 traj {'shipped': 167, 'stated': 167} errors 0 elapsed 0.09 h
+[c2c 2026-12-16T19:02:46Z] sweep 9 prompt 121 traj {'shipped': 334, 'stated': 334} errors 0 elapsed 0.14 h
+[c2c 2026-12-16T19:05:46Z] sweep 14 prompt 79 traj {'shipped': 500, 'stated': 500} errors 0 elapsed 0.19 h
+[c2c 2026-12-16T19:08:47Z] sweep 19 prompt 25 traj {'shipped': 667, 'stated': 667} errors 0 elapsed 0.24 h
+[c2c 2026-12-16T19:11:45Z] partial dump (periodic) -> <runtime>/q38a_c2c/partial
+[c2c 2026-12-16T19:11:47Z] sweep 23 prompt 147 traj {'shipped': 834, 'stated': 834} errors 0 elapsed 0.29 h
+[c2c 2026-12-16T19:14:49Z] sweep 28 prompt 127 traj {'shipped': 1001, 'stated': 1001} errors 0 elapsed 0.34 h
+[c2c 2026-12-16T19:17:49Z] sweep 33 prompt 92 traj {'shipped': 1168, 'stated': 1168} errors 0 elapsed 0.39 h
+[c2c 2026-12-16T19:20:49Z] sweep 38 prompt 67 traj {'shipped': 1335, 'stated': 1335} errors 0 elapsed 0.44 h
+[c2c 2026-12-16T19:23:50Z] sweep 42 prompt 150 traj {'shipped': 1502, 'stated': 1502} errors 0 elapsed 0.49 h
+[c2c 2026-12-16T19:26:46Z] partial dump (periodic) -> <runtime>/q38a_c2c/partial
+[c2c 2026-12-16T19:26:50Z] sweep 47 prompt 136 traj {'shipped': 1669, 'stated': 1669} errors 0 elapsed 0.54 h
+[c2c 2026-12-16T19:29:51Z] sweep 52 prompt 96 traj {'shipped': 1836, 'stated': 1836} errors 0 elapsed 0.59 h
+[c2c 2026-12-16T19:32:52Z] sweep 57 prompt 72 traj {'shipped': 2003, 'stated': 2003} errors 0 elapsed 0.64 h
+[c2c 2026-12-16T19:34:36Z] generation stopped: fixed_N_reached; trajectories {'shipped': 2100, 'stated': 2100}; errors 0
+[c2c 2026-12-16T19:34:36Z] FINAL primary max|z| {'shipped': 184.809, 'stated': 156.561}  secondary A5 max|z| {'shipped': 6.11, 'stated': 4.51}  outcome: see README decision rule (off-top counts and exact Poisson tails computed offline)

@@ -1,0 +1,90 @@
+# C4: PEARL reused acceptance uniform, authors' engine on two real CPU processes (row 22b; AI-prepared, built 2026-11-24, not run)
+
+Preregistration: `../../CONFIRM_PLAN.md`, job C4. The Common rules apply (|z| ≥ 4 CONFIRMED, control |z| ≤ 3 else
+VOID, fixed N, no interim decision).
+
+## Feasibility of criterion (a): the unmodified two-process driver on CPU
+
+The decoding loop runs on CPU across two real processes, but the pinned repo does not run as shipped. Each blocker is
+listed below with how the harness handles it (pin `fe7ddefc`):
+
+| Where | What | Handling |
+|---|---|---|
+| `src/engine.py` L194 (inside `parallel_speculative_decoding`, rank 1) | `prob = prob.to("cuda:1")` | S2: a wrapper on `torch.Tensor.to` maps exactly `"cuda:1"` to `"cpu"` |
+| `src/engine.py` L45, L47 (`load_model`) | `device_map="cuda:0"` / `"balanced_low_0"`, bf16 | S1: not called; we load the models (rank 0 draft, rank 1 target, as L44–47) |
+| `benchmark/eval_*.py` (e.g. `eval_humaneval.py` L87, L90) | `torch.cuda.synchronize()` | the benchmark scripts are not used; S5 subclasses `Decoding` |
+| accelerate `--cpu --num_processes 2` | `launch_command` routes `--cpu` to `simple_launcher`: one process (or mpirun), so `Accelerator()` fails with "Default process group has not been initialized" (checked locally, accelerate 1.16.0) | launch with `ACCELERATE_USE_CPU=true accelerate launch --multi_gpu --num_processes 2`, which goes through torchrun, then gloo and `DistributedType.MULTI_CPU` (checked) |
+
+Everything else is the authors' code, imported as their package `src/`: `Decoding.__init__` (with the real
+`Accelerator()` and `seed_everything`), `parallel_speculative_decoding`, the real `KVCacheModel` with its cache and
+both processes' rollbacks, `sample` / `max_fn`, and the real `accelerator.gather` across processes. This removes
+W7's mocks M2 (plumbing) and M3 (hook). M1 (float64 logits, which keeps L187's copy semantics) stays as S1.
+**Verdict:** (a) is met for the decoding engine and the two-process plumbing, with the three shims above (device
+string, model loading, launcher). It is not met for the benchmark entry scripts, which need CUDA.
+
+## Statistic (prespecified, written before any C4 output)
+
+From the code: a pre-verify accept at prefix L seeds `seed + L` (L206). The next round's post-verify tests token L+1
+with `seed + (L+γ) − γ + 0 = seed + L` (L231), so it reuses the same uniform. Pairs are consecutive acceptance tests
+(t, t+1) in which test t accepted with p_t < q_t, test t+1 decides position pos_t + 1, and, for PEARL,
+mode(t) = pre and mode(t+1) = post.
+
+- **PRIMARY:** max |z| over the 5 × 5 cells of (V_t, U_{t+1}) against n/25, with V_t = U_t / r_t and r_t = p_t/q_t.
+  The normalisation is needed because, given acceptance, U_t is uniform on [0, r_t] under an exact rule. On the raw
+  U_t even the control would fail.
+- Reported alongside: the reused-seed count (seed_{t+1} = seed_t) and the identical-U count; the conditional O−E z of
+  acc_{t+1} against min(1, r_{t+1}) (under reuse, P(acc) = min(1, r_{t+1}/r_t)); and the directed below-diagonal z.
+- Control: the authors' `speculative_decoding` (standard SD, fresh unseeded `torch.rand`), on the same models,
+  prompts, wrappers and statistic. It runs in one process, because engine.py L25 requires one process for "sd".
+- Labels: CONFIRMED if PEARL ≥ 4 and control ≤ 3; NOT CONFIRMED if PEARL < 4 and control ≤ 3; VOID if control > 3.
+  `analyze` prints the label.
+
+Uniforms are logged by wrapping `torch.manual_seed` and `torch.rand`. The tested position, token, p and q are read
+from the caller's frame with the code's own expressions, and the decision is the code's own comparison. After each
+trajectory, every accepted test is checked against the emitted token (`check_fail`, expected 0).
+
+## Cloud jobs and N
+
+`launcher.sh` jobs `c4_pearl_pearl_0` … `_4` run `launcher.sh pearl J`, with 3,000 indices per job on 2
+two-process groups. Jobs `c4_pearl_control_0` … `_3` run `launcher.sh control J`, with 3,750 per job on 4
+single-process shards. Each process uses 1 thread, with an inner timeout of 11,400 s. The 9 jobs together give the
+preregistered **N = 15,000 per arm**. Pool all of them with:
+
+    python3 confirm/c4/c4_pearl.py analyze confirm/c4/results/c4_*_g*.jsonl.gz
+
+## Runtime estimate (from W7's cloud logs)
+
+W7, on 4 cores, in one process with 4 threads, with mocked plumbing and an extra A5 forward:
+
+- PEARL: 4,385–4,862 trajectories per 10,200 s, about 0.45/s per job [redacted: tool name].
+- Control: 5,456 per 10,200 s, about 0.53/s per job [redacted: tool name].
+
+Expected here:
+
+- PEARL: about 3,000 trajectories at 0.45/s ≈ 1.9 h per job. The two processes compute concurrently, and four
+  1-thread processes use small-model forwards better than one 4-thread process. At 0.3/s a job still finishes inside
+  the inner timeout.
+- Control: about 3,750 at 0.53/s ≈ 2 h per job.
+- Total: about 18 job-hours [redacted: tool name], ≈ 0 CU. At 15,000 per arm in a single job [redacted: tool name], PEARL alone would need about 9 h, so
+  N is kept and the work is split across jobs [redacted: tool name]. This exceeds the "~5 h per job [redacted: tool name]" bound only if the work is
+  counted as one job [redacted: tool name].
+
+Local timing was unusable: the shared host had load ≈ 12 on 10 cores, and single 360M forwards varied 20×.
+
+## Smoke (local, 2026-11-24, venv with accelerate 1.16.0, transformers 4.55.4, torch 2.7.0)
+
+- Tiny random 2-layer models, two real processes, gloo, under a 170 s cap: PEARL 420 trajectories gave 448 pairs,
+  **all 448 with a reused seed and identical U**, primary 15.69, O−E z +11.84 (acc 0.261 vs exact 0.148). Control 603
+  trajectories gave 988 pairs, 0 reused, primary 1.55, O−E z −0.04. check_fail was 0 for both.
+- SmolLM2-135M → 360M, two real processes: 3 trajectories in the cap. 3/3 boundary pairs reused the seed, and
+  check_fail was 0. The control ran 3 trajectories cleanly.
+- These are plumbing checks, not results.
+
+## Notes for the record
+
+- The reuse itself follows deterministically from the code: every boundary pair has U_{t+1} = U_t. The primary cell
+  z therefore measures the reuse. The O−E z measures its effect on acceptance, which is what biases the output law.
+- With 25 cells, the null max |z| exceeds 3 with probability ≈ 6.5%, so a VOID by chance is possible (the prereg
+  rerun rule then applies).
+- top_p is 0.0 (off) as in W7. The repo's parser default is 0.95, and its scripts use temp 0, where the uniforms do
+  not matter.

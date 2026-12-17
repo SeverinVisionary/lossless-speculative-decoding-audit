@@ -1,0 +1,4 @@
+shipped  n=1050 O=42 E=0.161 P(X>=O)=2.82e-85 residual@0=42 off-top from residual@0=42
+full64   n=1050 O=36 E=0.161 P(X>=O)=6.16e-71 residual@0=36 off-top from residual@0=36
+Fisher(shipped, full64) p=5.64e-01
+DECISION: not precision

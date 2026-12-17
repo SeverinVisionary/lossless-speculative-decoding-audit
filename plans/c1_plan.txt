@@ -1,0 +1,98 @@
+# C1: Sequoia + SpecInfer confirmatory run (CONFIRM_PLAN.md row C1; AI-prepared, not launched)
+
+`c1_sequoia.py` reruns W9.4 (authors' SpecTree, A100 CNN 68m→7b stochastic tree) and W10 (the repo's SpecInferTree,
+5x8) in one Colab L4 runtime with fresh seeds (C1_SEED 20261124). It uses the same engines, shims, pins (Sequoia@0ff3ff71,
+14 files sha256-checked), CNN prompts, generation loops and write-order fixes. Each tree has three arms (shipped, fix, ar),
+and the six (tree, arm) cells run interleaved in a fresh random order per prompt. The only engine-side merge is that the
+draft CUDA graphs are captured for W9.4's list, then for W10's `range(1, 129)`. Sizes already captured are skipped.
+
+**Statistics.** These are computed once, at the end. Progress lines and `partial/progress.json` show counts and elapsed
+time only.
+- The primary is the adjacent-duplicate rate over the first 16 committed tokens (t_j = t_{j+1}, j = 1..15). It is a
+  pooled two-proportion z over all adjacent pairs, shipped vs ar, computed per tree.
+- The control is fix vs ar.
+- Labels per tree: VOID if |z_control| > 3; otherwise CONFIRMED if |z_primary| ≥ 4; otherwise NOT CONFIRMED.
+- The secondary is the A5 PIT max|z|.
+
+The analysis is in `summary.json` → `analysis`. To repeat it offline, run
+`python3 -I c1_sequoia.py --analyse trajectories.jsonl.gz`. Each record stores tree, arm, prompt, sweep, ordinal,
+seeds, the tokens, and per token F, p(x), U and u.
+
+**Off-runtime copies.** Every 15 min the script writes `<runtime>/q38a_c1/partial/` atomically:
+`trajectories.jsonl.gz`, `progress.json`, `c1.log`, `setup.json`, `prompts.json`. At the end it adds
+`c1_results.tar.gz` (+ `.sha256`) and `summary.json`. It then prints `WAITING FOR DOWNLOAD until HH:MM` (UTC) and waits
+45 min before release. That wait cannot be shortened on a real run. If setup fails before any trajectory, it waits
+3 min instead.
+
+## Launch (operator; nothing here has been run on Colab)
+
+Check `RUN_STATUS_c1.json` first. It must be `done: false`, and no `results/` may exist yet.
+
+```
+cd <release root>  # [redacted: private path]
+colab new -s q38a-c1 --gpu L4
+colab upload -s q38a-c1 ~/.cache/huggingface/token <runtime>/hf_token_upload
+colab exec -s q38a-c1 -f confirm/c1/c1_sequoia.py --timeout 0
+```
+
+Pull loop: run this every ~15 min, and again after `WAITING FOR DOWNLOAD` appears.
+
+```
+mkdir -p confirm/c1/results/partial
+for f in trajectories.jsonl.gz progress.json c1.log; do
+  colab download -s q38a-c1 <runtime>/q38a_c1/partial/$f confirm/c1/results/partial/$f; done
+```
+
+Final pull, inside the 45-min window:
+
+```
+for f in c1_results.tar.gz c1_results.tar.gz.sha256 summary.json; do
+  colab download -s q38a-c1 <runtime>/q38a_c1/partial/$f confirm/c1/results/$f; done
+(cd confirm/c1/results && shasum -a 256 -c c1_results.tar.gz.sha256) && colab stop -s q38a-c1
+python3 confirm/c1/c1_sequoia.py --mark-done --results "confirm/c1/results/c1_results.tar.gz (sha256 …)" --note "…"
+```
+
+If the exec stream drops, the script keeps running (W9.4 run 6b). Keep pulling `partial/`. You can override the
+defaults with `--env C1_N=… --env C1_HOURS=…`.
+
+## Runtime and cost (1.94 CU/h, L4)
+
+Measured rates, per arm with three arms interleaved:
+- W9.4: 9,593 per arm in 6.0 h, ≈ 1,600/h.
+- W10: 4,604 per arm in 3.0 h, ≈ 1,540/h.
+
+Running both trees takes ≈ 785 trajectories per arm per hour.
+
+| N per arm per tree | PIT | + setup ≈ 0.2 h, wait 0.75 h | CU |
+|---|---|---|---|
+| 5,000 (prereg) | 6.4 h | 7.3 h | ≈ 14.2 |
+| **4,000 (default)** | 5.1 h | 6.05 h | **≈ 11.7** |
+
+The prereg's N = 5,000 exceeds the 12 CU target, so N is cut symmetrically to 4,000 for all six cells. The worst case
+is bounded:
+- the time box (`C1_HOURS` 5.4 h) gives ≈ 12.5 CU;
+- the watchdog (`C1_TOTAL_HOURS` 6.45 h) dumps `partial/` and then releases the runtime.
+
+If the time box ends the run early, the N reached is reported (`n_reached_min_per_arm`). The labels are computed at that
+N only.
+
+Power at N = 4,000 is an estimate, not a gate. The W9.4 SpecTree rates were 2,099 duplicates in ≈ 144k pairs for
+shipped vs 494 for ar. At N = 4,000 that gives z ≈ 20. The W10 duplicate counts were lost with its tarball.
+
+## Smoke (local, 2026-11-24)
+
+Command: `C1_SMOKE=1 C1_OUT=<scratch>/out C1_WORK=<scratch>/work /usr/local/bin/python3 c1_sequoia.py`.
+
+The smoke run uses a CPU mock with vocab 40. In the mock, ar and fix sample the target law exactly, and shipped repeats
+the previous token with p 0.12. The smoke also fetches the 14 pinned files, checks their sha256, and applies and
+compiles both write-order patches.
+
+- At N = 60 the run passed end to end in 7.8 s wall (0.7 s CPU). That covered the guard, partial dump, final analysis,
+  tarball, copy to `partial/`, the WAITING line and the release skip.
+- At N = 500 (17 s wall, 4.4 s CPU), 9 periodic partial dumps and progress lines ran. No statistic appeared in either.
+- The final labels were CONFIRMED for both trees: z 25.9 and 25.2, controls 0.21 and −1.26.
+- `--analyse` on `partial/trajectories.jsonl.gz` reproduced those numbers.
+- The DONE guard was tested on a copy after `--mark-done`. It refused to run.
+
+The mock cannot exercise the CUDA engines, the HF download or the Colab release. Those paths are unchanged from W9.4 and
+W10, which ran on L4.

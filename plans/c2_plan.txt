@@ -1,0 +1,139 @@
+# C2: SpecTr-GBV K = 3 at matched shape (CONFIRM_PLAN.md row C2; AI-prepared, not launched)
+
+`c2_gbv.py` reruns W9.2 (`../../w9/w92_gbv.py`) with fresh seeds (C2_SEED 20261124) on Colab L4. It keeps the
+authors' engine (SpecTr-GBV@89021709f, util L74-113, kvcache L6-79, engine L68-253 executed as a class body, 4 files
+sha256-checked), the DeepSeek-coder 6.7B / 1.3B base pair at pinned revisions in float16, the 164 HumanEval prompts,
+temperature 0.4, gamma 8, transformers 4.55.4 and the float32 logits cast. Three arms run interleaved, in a fresh random
+order per (sweep, prompt):
+
+- **shipped**: `speculative_decoding(prefix, 3)` as released.
+- **exact_same_shape**: `exact_decoding()` makes the same KVCacheModel calls as shipped:
+  `draft_cache.generate(prefix.repeat(3, 1), 8)`, then one `target_cache.generate(x, 1)` over the 3 × (prefix + 8)
+  batch, with the same dtype, kernels and float32 `norm_logits`, and the same `select_candidate` / `rollback`
+  bookkeeping (engine L192-223). Only the accept/reject rule changes (engine L118-190). The replacement is
+  recursive rejection sampling over the K = 3 i.i.d. drafts, unmerged (SpecInfer; Miao et al. 2024's multi-draft
+  rule). At depth a, the drafts whose first a tokens equal the accepted prefix are tested in index order. Draft j's
+  token y is accepted with probability min(1, p(y)/q_j(y)); otherwise p ← norm(max(p − q_j, 0)). If every survivor is
+  rejected, the correction token is drawn from the final residual. If all 8 are accepted, the bonus token comes from
+  the target row.
+- **ar**: the target's own `KVCacheModel.generate(prefix, 1)`, repeated at batch 1, as in w92.
+
+**Why the control rule is exact.** Given the accepted prefix, each surviving draft's next token is a fresh,
+independent draw from its own q_j. Selecting the survivors depends only on tokens and uniforms at earlier depths.
+Recursive rejection over independent proposals then returns an exact draw from p, even when the q_j rows differ
+numerically across batch rows. A rejected token gets residual mass 0, so it can never be accepted later. The repo has
+no SpecTr / K-SEQ path: `engine.py` ends at L253 with `speculative_decoding` as its only decoding method. That is why
+the control rule is ours. Every run also self-tests it on CPU before loading models (`selftest()`). The test uses
+V = 3 context-dependent mock laws, the real KVCacheModel, K = 3, gamma = 2, and the exact law of the first 3 tokens
+(27 cells). The run aborts if exact_same_shape has max|z| > 4.5. Shipped is reported alongside for contrast. Local
+result at N 4,000 / 2,000: exact_same_shape max|z| 2.42, shipped 4.19 (TV 0.11).
+
+**Statistics.** These are computed once, after the last trajectory. Progress lines and `partial/progress.json` show
+counts and elapsed time only.
+
+- **Primary:** first-token deterministic O−E over the top-50 target tokens. Each prompt's reference law is the float64
+  softmax of logits / 0.4 from one batch-1 fp16 target forward over the prompt alone (`ref_first_token.json`). Cell r
+  is the r-th most probable token of each prompt, pooled over prompts: O_r = Σ 1[x₁ = top_r], E_r = Σ p_r,
+  Var_r = Σ p_r(1 − p_r). The statistic is max_r |z_r|, as in the A10 type O−E.
+- **Labels:** CONFIRMED if shipped ≥ 4 and both exact_same_shape and ar are ≤ 3. NOT CONFIRMED if shipped < 4 and both
+  controls pass. VOID if ar > 3; it is rerun once with a new C2_SEED and the same N, and the rerun is final.
+  "VOID: numerics artifact" if ar ≤ 3 but exact_same_shape > 3. In that case the W9.2 z of 6.70 is attributed to
+  numerics, and row 23 rests on W7 plus the exact enumeration.
+- **Secondary:** the w92 A5 max|z| (first 16 tokens, PIT against one full fp16 forward over prompt + tokens,
+  10 u-bins × position groups).
+
+To repeat the analysis offline, run
+`python3 -I c2_gbv.py --analyse trajectories.jsonl.gz ref_first_token.json`. It reproduces the smoke summary exactly.
+
+**Stored per trajectory (JSONL).** arm, prompt, sweep, seed (torch and numpy are seeded per trajectory), the 16
+tokens, PIT F / p(x) / U, target steps, seconds, and `vu`, every verification uniform. For shipped these are the
+authors' `torch.rand` draws, logged by a delegating `torch` proxy in the exec namespace; values and RNG stream are
+unchanged. For exact_same_shape they are the accept, residual and bonus inverse-CDF uniforms. Shipped's
+`torch.multinomial` residual and bonus draws are not logged. `setup.json` stores the prompt token ids, pins,
+versions and the self-test.
+
+**Off-runtime copies.** Every 15 min the script writes `<runtime>/q38a_c2/partial/` atomically, using the names
+`../colab_watch.sh` pulls: `trajectories.jsonl.gz`, `progress.json`, `c2.log`, `errors.log`,
+`ref_first_token.json` and `setup.json`. At the end it adds `c2_results.tar.gz` (+ `.sha256`) and `summary.json`,
+deletes the HF model cache, and prints `WAITING FOR DOWNLOAD until HH:MM (UTC)`. It then waits the full 45 min, which
+cannot be shortened, before calling `runtime.unassign()`. If setup fails before any trajectory, it waits 3 min instead.
+
+**HF token.** The models are public. If the operator uploaded `<runtime>/hf_token_upload`, the script reads it in
+place and passes it as `token=`. It never prints, moves or copies the token; otherwise it runs anonymously.
+
+## Launch (operator; nothing here has been run on Colab)
+
+Check `RUN_STATUS_c2.json` (or the script's RUN_STATUS block) first. It must be `done: false`, and no `results/` may
+exist yet.
+
+```
+cd <release root>  # [redacted: private path]
+colab new -s q38a-c2 --gpu L4
+colab upload -s q38a-c2 ~/.cache/huggingface/token <runtime>/hf_token_upload   # optional, public models
+bash confirm/colab_watch.sh q38a-c2 c2 <runtime>/q38a_c2 confirm/c2/results confirm/c2/c2_gbv.py 5.2
+```
+
+The watcher runs `colab exec -s q38a-c2 -f confirm/c2/c2_gbv.py --timeout 0`. It pulls `partial/` every 15 min,
+pulls and verifies the tarball once the WAITING line appears, stops the runtime, and hard-stops after 5.2 h. The
+manual equivalent:
+
+```
+colab exec -s q38a-c2 -f confirm/c2/c2_gbv.py --timeout 0
+mkdir -p confirm/c2/results/partial
+for f in trajectories.jsonl.gz progress.json c2.log errors.log; do
+  colab download -s q38a-c2 <runtime>/q38a_c2/partial/$f confirm/c2/results/partial/$f; done      # every ~15 min
+for f in c2_results.tar.gz c2_results.tar.gz.sha256 summary.json; do
+  colab download -s q38a-c2 <runtime>/q38a_c2/partial/$f confirm/c2/results/$f; done              # inside the 45-min wait
+(cd confirm/c2/results && shasum -a 256 -c c2_results.tar.gz.sha256) && colab stop -s q38a-c2
+python3 confirm/c2/c2_gbv.py --mark-done --results "confirm/c2/results/c2_results.tar.gz (sha256 …)" --note "…"
+```
+
+Then check that Manage sessions is empty [redacted: tool name]. The defaults can be overridden with
+`--env C2_N=… --env C2_HOURS=…`.
+
+## Runtime and cost (1.94 CU/h, L4)
+
+The estimate comes from the W9.2 log. Three arms ran interleaved, with 7,070 trajectories per arm in 6.11 h, so one
+(prompt, three-arm) triple took ≈ 3.06 s including the PIT forward. Per-arm generation was 0.95 s (spectrgbv) and
+0.94 s (ar) per 16 tokens. exact_same_shape makes the same model calls as shipped, plus ≤ 24 small float64 tests per
+iteration. Assume ≈ 3.15 s per triple.
+
+| N per arm | generation | + setup ≈ 0.1 h (install, CPU self-test ≈ 2-3 min, load), wait 0.75 h | CU |
+|---|---|---|---|
+| 7,000 (prereg) | 6.1 h | 7.0 h | ≈ 13.5 |
+| **4,200 (default)** | 3.7 h | 4.55 h | **≈ 8.8** |
+
+The prereg's N = 7,000 needs about 6 h of L4 time, over the ~4 h and 9 CU target, so N is cut to 4,200 for all
+three arms. Worst-case bounds:
+
+- the time box `C2_HOURS` 4.0 h of generation ends at ≈ 4.85 h and ≈ 9.4 CU;
+- the in-script watchdog `C2_TOTAL_HOURS` 5.0 h dumps `partial/` and releases the runtime (≤ 9.7 CU);
+- the watcher stops the runtime at 5.2 h (≈ 10.1 CU).
+
+If the time box ends the run early, `results.outcome_note` records the N reached. The statistics are computed at that
+N only.
+
+Power is not a gate. W9.2 at 7,070 gave shipped A5 6.70, and its position-1 top u-bin alone was z 3.41. At 4,200 the
+same effect scales by √(4200/7070) ≈ 0.77, which gives an A5 of about 5.2. The primary statistic was not computed on
+W9.2, so its power at this N is unknown.
+
+## Smoke (local, 2026-11-24)
+
+Command: `C2_SMOKE=1 /usr/local/bin/python3 c2_gbv.py`, with N = 4 per arm. Tiny random 2-layer Llama models
+(vocab 32256, CPU) stand in for the pair, and only the tokenizers are downloaded. The smoke covers the pinned fetch +
+sha256, the proxy-wrapped engine exec, the selftest, all three arms, the reference laws, the partial dumps, the
+final statistics, the tarball, the copy to `partial/`, the WAITING line and the release skip. It ran end to end in
+161 s wall. A second run (C2_N 20, C2_HOURS 0.03) stopped on the time box at 4 per arm and set `outcome_note` (short-N path). On that run, `--analyse partial/trajectories.jsonl.gz partial/ref_first_token.json` reproduced `summary.json`'s primary and secondary values exactly. The smoke
+z values are meaningless at this N, with random models.
+
+The mock cannot exercise CUDA, the 6.7B download or the Colab release. Those paths are unchanged from W9.2, which
+ran on L4.
+
+## Deviations from CONFIRM_PLAN C2
+
+1. N is 4,200 per arm, not 7,000, for the reason above.
+2. The repo has no K-SEQ path, so the exact rule is our recursive rejection sampling inside the authors' call
+   sequence, not "SpecTr K-SEQ from the same repo".
+3. The reference first-token law comes from a prompt-only batch-1 forward. That is the shape AR's first step uses,
+   so AR is the batch-1 baseline and exact_same_shape isolates the batch-3 / prompt+8 shape.
+4. W9.2's GBV K = 1 arm and speed stage are dropped. They are not part of C2.

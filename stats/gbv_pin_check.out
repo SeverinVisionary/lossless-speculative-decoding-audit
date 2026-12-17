@@ -1,0 +1,4 @@
+# CPU, tiny random Llama (vocab 64, 2 layers); SpecTr-GBV src/kvcache.py and src/util.py at 89021709f (sha256 90039fce..., 6c30ee30...), run as package src/
+# venv: uv, Python 3.11.13, torch==2.1.2 transformers==4.45.2 accelerate==0.34.2 numpy==1.26.4 (the repository's requirements.txt), 2026-12-16T22:15:27Z
+CRASH: AttributeError 'tuple' object has no attribute 'get_seq_length' | past type tuple
+3.11.13 2.1.2 4.45.2

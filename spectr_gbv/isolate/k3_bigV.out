@@ -1,0 +1,3 @@
+TV(P1,Q1) 0.870  P1 max 0.362
+torch.float32: off-top first tokens 0 of 1500 (expected 0.066)
+torch.float64: off-top first tokens 0 of 1500 (expected 0.066)

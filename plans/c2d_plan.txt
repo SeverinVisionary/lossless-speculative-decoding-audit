@@ -1,0 +1,30 @@
+# C2d: float64 block masses for SpecTr-GBV's C2 excess (row 23; plan fixed before launch, 2026-12-16; AI-prepared)
+
+Why: C2c traced the first iteration and found every off-top first token emitted by the residual at the first
+position, reached 105 times in 2,100 (shipped) against an Eq. 4 expectation of 0.3. The level-0 acceptance there is a
+ratio of two numbers near 1e-9 to 1e-5, and the denominators are multiples of 2^-24. `engine.py` L122-123 and L129-130
+create the block masses with `torch.ones(1)` (float32, shape (1,)). Multiplying by a 0-dim float64 probability keeps
+float32 (PyTorch promotion), and L94-95 make `one` and `eps` float32, so the denominator of L152-156 is computed in
+float32 even with float64 logits. C2b's `shipped64` arm (float64 logits) therefore did not test this.
+
+Arms (interleaved per prompt in random order): `shipped` (as C2c) and `full64` (float64 logits as C2b's LogitsF64,
+plus dtype=float64 on L94, L95, L122, L123, L129, L130; nothing else changed). C2c's logging lines in both.
+Prompts: C2b's 35 (`subset.json`). First token only, N = 1,050 per arm (C2c's shipped rate of 5% gives about 50
+off-top tokens, enough for the Fisher rule below), seed 20261218, caps 1.5 h work / 2.5 h.
+
+Statistics (offline, `../../stats/c2d_f64.py`): off-top first tokens O against E = sum(1 - p_top) per arm, exact
+Poisson tail; Fisher exact shipped vs full64; first-position residual reach per arm.
+
+Decision rule:
+- Replication: shipped tail < 1e-6, else INCONCLUSIVE.
+- `float32 block masses` if the full64 tail >= 1e-3 and Fisher(shipped, full64) < 1e-6: the departure is the float32
+  evaluation of the level test (L129-130 masses into L152-160), a code defect of precision.
+- `not precision` if the full64 tail < 1e-6.
+- Otherwise INCONCLUSIVE.
+
+Run:
+```
+colab new -s q38a-c2d --gpu L4
+bash confirm/colab_watch.sh q38a-c2d c2d <runtime>/q38a_c2d confirm/c2d/results confirm/c2d/c2d_gbv_f64.py 2.6
+```
+CPU smoke (`C2D_SMOKE=1 C2D_N=6`) ran clean on 2026-12-16 (0 errors; full64 level-test values not float32-rounded).

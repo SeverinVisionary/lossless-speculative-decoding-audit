@@ -1,0 +1,2 @@
+case 1, L=2, correlated: N=200000 TV(pinned code, J)=0.1405 (sampling sd ~0.0018); retyped toy TV(C, A)=0.140; law {(0, 0): 0.6405, (0, 1): 0.0996, (1, 0): 0.0999, (1, 1): 0.16}
+case 2, L=2, independent 0.7/0.3: N=200000 TV(pinned code, J)=0.0020 (sampling sd ~0.0018); retyped toy TV(C, A)=0.000; law {(0, 0): 0.492, (0, 1): 0.2089, (1, 0): 0.2097, (1, 1): 0.0895}

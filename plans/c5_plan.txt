@@ -1,0 +1,219 @@
+# C5: row 24 GLS and row 2 SJD-PAC confirmatory runs (CONFIRM_PLAN.md job C5; AI-prepared, not launched)
+
+Two Colab L4 scripts. They reuse the engines, pins, prompts and run-once handling of `w9/w91_multidraft.py` and
+`w8/sjdpac_w8.py`, copied rather than imported, because `colab exec -f` uploads a single file. Neither script has
+been run on Colab. Both passed a CPU smoke (see the end). The "Common rules" of CONFIRM_PLAN.md apply to both:
+
+- fixed N;
+- no interim z (progress lines and `partial/` hold counts and elapsed time only);
+- the statistic is computed once, after the last trajectory;
+- per-trajectory JSONL with seeds;
+- `partial/` is rewritten every 15 min;
+- the final line is `WAITING FOR DOWNLOAD until HH:MM` (UTC), followed by a 45-min wait that cannot be shortened on a
+  real run, then release.
+
+Both scripts read the HF token in place from `<runtime>/hf_token_upload`. They never print it or move it. The models
+are public, so the scripts also run without it.
+
+## c5_gls.py — row 24, jsrowan InvariantMultiDraft (Qwen2.5-7B / 0.5B, invariant_4_8)
+
+**Arms.**
+- `shipped`: as released.
+- `fix`: L636 replaced by the W9.1 repair, i.e. the coupled `target_ids[alive_group_id]`.
+- `ar`: the authors' BasicGenerator.
+
+**Instrumentation.** Forward hooks on both models, plus per-instance wrappers of `generate_draft` / `verify_draft`
+that call the original and return its value unchanged. `strategy.py` itself is not edited; the fix arm uses a
+separate patched copy, as in w91. After each verify call the wrapper reconstructs the following from the recorded
+tensors and the authors' `utils.gumbel_sample`:
+- the alive set A at the stopping depth d (drafts whose first d tokens equal the accepted ones);
+- the drafts D_A;
+- the coupled sample T;
+- p, the processed target row `alive_group_id` at depth d;
+- q_k, the processed draft rows at step d.
+
+An **event** is a verify call that returns `accept_count = d + 1 < 5`, i.e. every alive draft was rejected.
+
+**Exact conditional law used (primary).** Under the coded coupling, D_k = argmax(log q_k + G_k) and
+T = argmax(log p + max_{k∈A} G_k), with G_k i.i.d. Gumbel. The correct rule emits T, so given the event it emits
+π(i) = P(T = i, T ∉ D_A) / P(T ∉ D_A). This conditions on p, the q_k and m = |A|, and integrates over the depth-d
+noise. That noise is fresh, because the alive set and the prefix depend only on earlier noise rows, and the
+randomness rows of discarded draft positions are never consulted by the committed path.
+
+Write E = exp(−G) ~ Exp(1), r_v = p_v/p_i, s_kv = q_kv/q_ki, R = (1−p_i)/p_i and B_k(u) = Σ_{v≠i} max(r_v, u·s_kv).
+Then
+
+P(T=i, all D_k≠i) = Σ_{k0} ∫₀^∞ e^{−ma} f_{k0}(a) Π_{k≠k0} g_k(a) da,
+
+where:
+- f_k = e^{−aR} − e^{−a B_k(1)};
+- g_k = e^{−aR} − a·e^{a} ∫₁^∞ e^{−a(u + B_k(u))} du;
+- f = g = e^{−aR} if q_ki = 0.
+
+B_k is piecewise linear, so the inner integral is a closed-form sum over segments. The outer integral uses
+Gauss–Legendre quadrature on log-spaced panels.
+
+This law is exactly computable, so the fallback (residual law) was not needed. It is not P(T=i | T ∉ D_A, D_A values),
+because conditioning on the drafted values is not tractable. That is still valid: the drafted values are not part of
+the conditioning in O−E, which sums per-event laws given the pre-noise state.
+
+Every run self-tests the formula, aborting on failure:
+- the w6/T10 worked example (p = (.5,.5), q = (.9,.1) gives π = (0, 1), P(reject) = 0.4, reproduced exactly);
+- four Monte Carlo cases of the coded coupling (200k draws each): distinct and repeated q rows, zero-mass tokens,
+  m = 1…8. The smoke gave max |z| 0.6–2.0, quadrature change < 2e−16 when the panels are doubled, and 0 MC hits on
+  zero cells.
+
+**Primary statistic.** The cells are the rank r = 1..50 of the emitted token under p, ties broken by id. For each cell,
+O_r = #emitted, E_r = Σπ, Var_r = Σπ(1−π), and z = (O−E)/√Var. The statistic is max|z|.
+- **Deviation (prespecified here, before any data):** cells with E_r < 5 are pooled into one cell, with per-event
+  probability Σπ over the pooled ranks. E_r is computed from the laws only, never from O. Without pooling, a top-50
+  tail cell with E ≈ 0.2 reaches z = 4 on two hits. The CPU smoke showed exactly this: a fix-arm z of 4.3 from one
+  hit at 38 events. Left unpooled, such cells would make a valid control fail (VOID) or create false CONFIRMEDs.
+
+**Controls.**
+- `fix`, same statistic. This is the exact rule at the same batch shape.
+- `ar`: O−E of the emitted token against its own generating law (the processed top-50 logits captured from
+  BasicGenerator's forward). It uses one position per trajectory, preselected by a seeded RNG before generation, so
+  the count is comparable to the events.
+
+**Labels.** VOID if ar > 3 or fix > 3. Otherwise CONFIRMED if shipped ≥ 4, else NOT CONFIRMED.
+
+**Secondary statistics.**
+- A5 max|z| (w91 PIT).
+- The number of events whose emitted token lies in D_A. This is impossible under the coupled rule; the expected count
+  for a fresh sample is Σp(D_A).
+- Shipped's reconstructed T vs π, as an internal null.
+- AR over all positions.
+
+**Built-in checks.**
+- `fix_emit_ne_T` = 0 and `T_in_DA` = 0. Both held in the smoke, including the d = 1–3 events of the near-draft smoke.
+- Max p difference across alive rows: 0.0 in the smoke.
+
+**Note for reading the result.** The models emit bf16 logits. AR, and shipped's fresh correction token, add bf16
+uniform-based Gumbel noise to them (`zeros_like(logits).uniform_()`). Their sampling law can therefore differ from
+softmax(logits) by tie-breaking. The coupled T and the drafts use float32 noise. Because the AR control measures
+that same bf16 effect, an AR failure means VOID, and the "emitted ∈ D_A" count is immune to it.
+
+**Launch (operator):**
+```
+cd <release root>  # [redacted: private path]
+colab new -s q38a-c5g --gpu L4
+colab upload -s q38a-c5g ~/.cache/huggingface/token <runtime>/hf_token_upload
+colab exec -s q38a-c5g -f confirm/c5/c5_gls.py --timeout 0        # optional: --env C5G_N=...
+mkdir -p confirm/c5/results_gls/partial    # every ~15 min, and after WAITING FOR DOWNLOAD:
+for f in trajectories.jsonl.gz progress.json c5g.log c5g_results.tar.gz c5g_results.tar.gz.sha256 summary.json; do
+  colab download -s q38a-c5g <runtime>/q38a_c5g/partial/$f confirm/c5/results_gls/partial/$f; done
+(cd confirm/c5/results_gls/partial && shasum -a 256 -c c5g_results.tar.gz.sha256) && colab stop -s q38a-c5g
+python3 confirm/c5/c5_gls.py --mark-done --results "confirm/c5/results_gls/... (sha256 ...)" --note "..."
+```
+Offline re-analysis: `/usr/local/bin/python3 -I confirm/c5/c5_gls.py --analyse trajectories.jsonl.gz`.
+
+**Runtime and CU.** w91 measured 3.22 s per (shipped, fix, ar) triple including the PIT forwards: 5,486 triples in
+4.91 h. I add about 5% for the hooks, giving ≈ 3.4 s per triple.
+
+| Item | Time |
+|---|---|
+| N = 6,000 per arm | ≈ 5.7 h |
+| Setup (pip, ~16 GB of weights, self-test) | ≈ 0.1 h |
+| Download wait | 0.75 h |
+| **Total** | **≈ 6.5 h ≈ 12.6 CU** |
+
+The safety box is 7.0 h of work and the watchdog fires at 8.25 h, so the worst case is ≈ 16 CU. At N = 3,000 per arm
+the run takes ≈ 3.7 h ≈ 7.1 CU. **This exceeds the ≤ 8 CU target for C5 at the prereg's N = 6,000.** Changing N
+would be a prereg amendment, which must be made before launch.
+
+**Expected events.** From w91 (4.02 verify calls and 19.36 tokens per trajectory), the all-rejected rounds are
+4.5–18% of calls, i.e. 0.18–0.72 events per trajectory. At N = 6,000 that gives 1,100–4,300 events per arm.
+Shipped emits a draft-rejected token with probability p(D_A), and the coupled rule never does. If p(D_A) at events is
+even 0.1, the shipped excess in the top cells is a few hundred tokens against a standard deviation of about 10–30.
+So I expect N = 6,000 to be far more than needed. That is an estimate, not a measurement.
+
+## c5_sjdpac.py — row 2, SJD-PAC recycled siblings (Lumina-mGPT 7B)
+
+**Arms.**
+- `shipped` (W3, D3).
+- `ar`: the authors' `max_num_new_tokens = 1` baseline.
+- Optional `d2`: `C5S_ARMS=shipped,d2,ar`, tree_depth 2. This makes the row-0a longest-path defect inert, as in
+  case B of `sjdpac2`.
+
+There is no no-recycling flag in the code. The scripts generate whole images (≈ 2,352 tokens) with one stored torch
+seed per image.
+
+**Recycled position (prespecified).** The first committed token of each round r ≥ 2, i.e. window column 1. All
+siblings there come from the previous round's sampler: residual draws, or the kept old draft. They are verified
+against the recorded `p[first_sibling]`. The position is fixed before the round's own randomness. I do not condition
+on which sibling won, because that selects on the verification uniforms and has no Uniform null (W8 RESULTS). The
+source of each token is logged (`sib0`, `sib1`, `sib2` or `bonus`), and the split by source is reported but not gated.
+
+**Primary statistic.** The same deterministic top-50 O−E, with the same E < 5 pooling, against the method's own law at
+that position. At column 1 this equals the AR law given the history.
+
+**Control.** `ar`: every AR token against its own `next_token_scores`.
+
+**Labels.** VOID if ar > 3. Otherwise CONFIRMED if shipped ≥ 4, else NOT CONFIRMED.
+
+**Caveat.** With tree_depth 3, the row-0a selection also acts on column-1 tokens. A shipped CONFIRMED therefore does
+not by itself separate row 2 from row 0a. The `d2` arm does.
+
+**Power (honest).**
+- **Synthetic effect.** sjdpac2 case B (row 2 isolated) gave max|z| 6.45 at N = 10⁶ on a 16-cell bucketed alphabet.
+  That is a largest-cell shift of ≈ 0.0016 per trajectory, or ≲ 0.003 per recycled position.
+- **Detectable shift.** A single top-50 cell with p ≈ 0.05 has an expected z of 4 at a shift δ = √(16·0.0475/n). On the
+  real 2000-wide image law, the shift is more likely diluted than concentrated.
+- **1,000 images per arm** (prereg): ≈ 1.25 M recycled positions, so δ ≈ 0.0008 is detectable. That would find the
+  undiluted synthetic effect (expected z ≈ 15), and one diluted about 4×. But it costs ≈ 1,000 × (≈ 90 s SJD + ≈ 105 s AR)
+  ≈ 54 h ≈ **105 CU** at W8's rates. That is far outside the ≈ 4 CU allowed for this row.
+- **What 4 CU buys.** About 1 h of generation after setup and the 45-min wait, i.e. 16 images per arm
+  (the default `C5S_N = 16`). That gives ≈ 20 k recycled positions, so δ ≈ 0.006 is detectable. Even the undiluted
+  synthetic effect would give an expected z ≈ 2. **The row is hopeless at this budget**, and the expected outcome is
+  NOT CONFIRMED with a weak real-scale bound.
+- **Smallest N that could work.** In the optimistic case (undiluted δ ≈ 0.003): ≈ 84 k positions ≈ 68 images per arm,
+  ≈ 3.8 h of generation ≈ 9 CU with setup and wait. With 10× dilution: ≈ 6,500 images per arm, ≈ 700 CU.
+- **Recommendation.** Do not launch row 2 inside C5. If a bound is wanted anyway, launch with the defaults, or use
+  `C5S_ARMS=shipped,d2,ar C5S_N=11`, which isolates row 2 at the same cost.
+
+**Launch (operator, if wanted):**
+```
+colab new -s q38a-c5s --gpu L4
+colab upload -s q38a-c5s ~/.cache/huggingface/token <runtime>/hf_token_upload
+colab exec -s q38a-c5s -f confirm/c5/c5_sjdpac.py --timeout 0
+# pull <runtime>/q38a_c5s/partial/{trajectories.jsonl.gz,progress.json,c5s.log,c5s_results.tar.gz(.sha256),summary.json}
+# as above, then colab stop -s q38a-c5s; python3 confirm/c5/c5_sjdpac.py --mark-done --results ... --note ...
+```
+
+**Runtime and CU.** W8 measured 0.113 s per SJD round and 0.070 s per AR token, including the per-call overhead over
+20-round trajectories. Over whole images I estimate ≈ 90 s (SJD) + ≈ 105 s (AR) per prompt.
+
+| Item | Time |
+|---|---|
+| 16 images per arm | ≈ 0.9 h |
+| Setup | ≈ 0.07 h |
+| Download wait | 0.75 h |
+| **Total** | **≈ 1.7 h ≈ 3.3 CU** |
+
+The safety box is 1.3 h of work and the watchdog fires at 2.4 h, so the hard cap is ≈ 4.7 CU. The image-time figures
+are estimates and have not been measured on whole images.
+
+## Smoke (CPU, `/usr/local/bin/python3`, tiny random models, no weights downloaded)
+
+- **GLS.** `C5_SMOKE=1 /usr/local/bin/python3 confirm/c5/c5_gls.py` takes 44 s.
+  - Result: self-test ok, 6 trajectories per arm, 187 events, all checks 0.
+  - `C5G_SMOKE_CLOSE=1`, with the draft set to a perturbed copy of the target, exercises d = 1–3 events with m = 1, 2
+    and 8. Its checks were also 0.
+- **SJD.** Needs transformers 4.47.1 on PYTHONPATH (a `pip --target` dir), plus `C5S_LOCAL_REPO` (a clone of
+  SJD-PAC@4fbc099), `C5S_LOCAL_UPSTREAM` (the 6 Lumina files) and `C5S_SMOKE_HFDIR` (the HF snapshot's
+  config/tokenizer). It takes 50 s.
+  - Result: 2 images per arm cut at 12 rounds, 22 recycled positions, law_maxdiff 0.0.
+  - The d2 arm also ran.
+  - The random model rejects every draft, so only `bonus` sources occurred; the sibling-source path is untested.
+- **Validation run of GLS (CPU, near-draft, 37 trajectories per arm, 451 events).** This run uses the final pooled
+  statistic, and it is the only time any C5 statistic has been looked at, on toy models only.
+  - shipped max|z| = 6.26;
+  - fix = 2.04;
+  - shipped's reconstructed coupled T vs π = 1.65;
+  - emitted ∈ D_A: shipped 8 (9.1 expected for a fresh sample), fix 0.
+
+  So the statistic sees the L636 defect and stays clean for the exact rule, including at d > 0 events.
+- At smoke N every cell has E < 5, so everything is pooled and z = 0. That case is degenerate. In the real runs the
+  top ranks have E ≫ 5.
+- The z values printed by the default smokes are meaningless at these N.

@@ -1,0 +1,6 @@
+shipped   n=2100 O=77 E=0.322 P(X>=O)=5.85e-152 prompts_with_offtop=25
+shipped64 n=2100 O=93 E=0.322 P(X>=O)=9.63e-191 prompts_with_offtop=25
+fixres    n=2100 O=85 E=0.322 P(X>=O)=3.45e-171 prompts_with_offtop=26
+Fisher(shipped,shipped64) p=2.40e-01
+Fisher(shipped,fixres) p=5.75e-01
+DECISION: neither precision nor residual formula

@@ -1,0 +1,8 @@
+W2 dsbd vs beam_ar: n=16270/3200 chi2=1236.4 df=98 p=2.75e-196
+W2 dsbd_wr2 vs beam_ar: n=16268/3200 chi2=1401.0 df=98 p=1.93e-229
+W2 iid_T1 vs beam_ar: n=16266/3200 chi2=2745.3 df=179 p=0
+W2 dsbd vs iid_T1: n=16270/16266 chi2=5255.0 df=179 p=0
+W3 dsbd vs beam_ar: n=15595/3200 chi2=4972.3 df=231 p=0
+W3 dsbd_wr2 vs beam_ar: n=15594/3200 chi2=4395.6 df=238 p=0
+W3 iid_T1 vs beam_ar: n=15591/3200 chi2=6798.7 df=492 p=0
+W3 dsbd vs iid_T1: n=15595/15591 chi2=7712.0 df=499 p=0

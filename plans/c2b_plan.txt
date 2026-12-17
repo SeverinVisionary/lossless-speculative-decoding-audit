@@ -1,0 +1,31 @@
+# C2b: attribution of SpecTr-GBV's C2 excess (row 23; plan fixed before launch, 2026-12-16; AI-prepared)
+
+Why: C2 (K=3, DeepSeek-coder 6.7B / 1.3B, T=0.4, gamma=8) gave 59 off-top first tokens in 4,200 shipped trajectories
+against 0.18 expected, and none in the exact-rule and AR arms. The exact arm replaced engine.py L118-223 and also ran
+them in float64, so C2 cannot separate a logic fault in those lines from float32 precision. Review round 4 [redacted: reviewer names] asked for a precision arm and a patched arm.
+
+Script: `c2b_gbv_attr.py`, a copy of `../c2/c2_gbv.py` (single-file upload) with these changes only:
+- Arms (interleaved per prompt, random order): `shipped` (as C2), `shipped64` (logits cast to float64 before the
+  authors' KVCacheModel, so softmax and every operation in L118-223 run in float64), `fixres` (float32; residual at
+  L201-211 patched from `1 - min(.)**K` to `(1 - min(.))**K`, Eq. 4 of the paper; patch asserted to apply once).
+- Prompts: the 35 HumanEval prompts that emitted an off-top first token in C2 (`subset.json`, from the C2 records).
+- First token only (`pit_tokens` 1), N = 2,100 per arm (60 per prompt), seed 20261216, wait 20 min, caps 1.5 h work /
+  2.5 h total. No AR arm (C2's AR and exact arms already passed at these settings); the reference law is C2's: float64
+  softmax of a batch-1 fp16 target forward over the prompt.
+
+Statistic, per arm: O = off-top first tokens, E = sum over trajectories of (1 - p_top), exact Poisson upper tail
+P(X >= O | E). Two-arm comparison: Fisher exact test on off-top counts against `shipped`.
+
+Decision rule:
+- Replication: shipped tail < 1e-6, else the run is INCONCLUSIVE for attribution.
+- `precision` attributed if shipped64 tail >= 1e-3 and Fisher(shipped, shipped64) < 1e-6.
+- `residual formula` attributed if fixres tail >= 1e-3 and Fisher(shipped, fixres) < 1e-6.
+- If both shipped64 and fixres keep tails < 1e-6, the cause is neither precision nor the residual formula.
+- Any other pattern: INCONCLUSIVE.
+
+Run:
+```
+colab new -s q38a-c2b --gpu L4
+bash confirm/colab_watch.sh q38a-c2b c2b <runtime>/q38a_c2b confirm/c2b/results confirm/c2b/c2b_gbv_attr.py 2.6
+```
+CPU smoke (`C2B_SMOKE=1 C2B_N=6`) ran clean on 2026-12-16.

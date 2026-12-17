@@ -1,0 +1,4 @@
+shipped  rank1: trajectories=895 events=1106 (max 5 per trajectory) sumD=+45.7 sumV=51.9 score_z=+6.34 t=+2.70 p_t=7.1e-03 sumD2=288.6 var_z=+12.45
+shipped  rank2: trajectories=895 events=1106 (max 5 per trajectory) sumD=-52.9 sumV=50.0 score_z=-7.49 t=-3.33 p_t=9.0e-04 sumD2=255.1 var_z=+11.72
+fix      rank1: trajectories=871 events=1033 (max 4 per trajectory) sumD=+14.0 sumV=42.9 score_z=+2.14 t=+2.14 p_t=3.3e-02 sumD2=43.2 var_z=+0.08
+fix      rank2: trajectories=871 events=1033 (max 4 per trajectory) sumD=-5.8 sumV=42.1 score_z=-0.90 t=-0.89 p_t=3.8e-01 sumD2=43.1 var_z=+0.26

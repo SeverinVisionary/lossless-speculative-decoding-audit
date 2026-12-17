@@ -1,0 +1,8 @@
+shipped  n=2100 O=105 E=0.322 P(X>=O)=1.26e-220 | O_res=105 E_res in [0.3, 0.3] P(X>=O_res | E_hi)=6.88e-222 | hskip=0
+         off-top branches {'residual@0': 105}  all branches {'draft0': 1162, 'draft1': 497, 'draft2': 336, 'residual@0': 105}
+stated   n=2100 O=89 E=0.322 P(X>=O)=6.31e-181 | O_res=89 E_res in [0.3, 0.3] P(X>=O_res | E_hi)=5.36e-182 | hskip=534
+         off-top branches {'residual@0': 89}  all branches {'draft0': 1273, 'draft1': 447, 'draft2': 291, 'residual@0': 89}
+prompts with exact Eq.4 mass: 30 of 35
+Fisher(shipped, stated) p=2.70e-01
+DECISION: stated rule departs (locus R)
+LINE ATTRIBUTION: off-top tokens come from the first-position residual, reached too often -> acceptance probabilities (L147-160 level test, L182-190 full block)

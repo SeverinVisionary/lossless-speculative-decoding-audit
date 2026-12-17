@@ -1,0 +1,7 @@
+try 1 failed 2026-12-16T16:55:15Z: [colab] Backend returned HTTP 503 while allocating L4. If this is a newly entitled or first-time Colab account, open htt
+try 2 failed 2026-12-16T17:03:28Z: [colab] Backend returned HTTP 503 while allocating L4. If this is a newly entitled or first-time Colab account, open htt
+try 3 failed 2026-12-16T17:11:42Z: [colab] Backend returned HTTP 503 while allocating L4. If this is a newly entitled or first-time Colab account, open htt
+try 4 failed 2026-12-16T17:19:54Z: [colab] Backend returned HTTP 503 while allocating L4. If this is a newly entitled or first-time Colab account, open htt
+try 5 failed 2026-12-16T17:28:07Z: [colab] Backend returned HTTP 503 while allocating L4. If this is a newly entitled or first-time Colab account, open htt
+ALLOCATED 2026-12-16T17:35:11Z try 6
+WATCH EXIT 0 2026-12-16T18:35:49Z
